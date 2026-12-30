@@ -1,0 +1,19 @@
+# Paths are relative to this config. Copy and edit for your own dataset.
+task = "localization"
+strategy = "frozen-encoder"
+backend = "cpu"
+checkpoint = "../../datasets/mirage/mirage.safetensors"
+checkpoint_sha256 = "6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd"
+dataset_root = "../../datasets/my-data"
+manifest = "../../datasets/my-data/manifest.json"
+train_split = "train"
+validation_split = "validation"
+output = "../../runs/my-first-localizer"
+canvas = 64
+batch_size = 1
+optimizer = "adamw"
+learning_rate = 0.001
+weight_decay = 0.0001
+max_steps = 300
+eval_interval = 50
+seed = 11

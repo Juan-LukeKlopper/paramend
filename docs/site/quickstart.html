@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart — Paramend documentation</title>
+<meta name="description" content="Build Paramend, acquire the pinned Mirage checkpoint, validate a config and dataset, train, evaluate, export ONNX and verify it offline.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-quickstart"><div class="progress-track" aria-hidden="true"><span class="progress-value"></span></div><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/mark.svg" alt="" width="30" height="30"><span>Paramend</span><span class="brand-version">v0.1.0 docs</span></a><nav class="top-nav" aria-label="Primary"><a href="quickstart.html" aria-current="page">Quickstart</a><a href="developer-journey.html">Developer journey</a><a href="reference/architecture.html">Architecture</a><a href="reference/status.html">Status and claims</a></nav></header><div class="layout"><nav class="sidebar" aria-label="Documentation"><div class="nav-group"><span class="nav-label">Start here</span><ul class="nav-list"><li><a href="index.html">Overview</a></li><li><a href="quickstart.html" aria-current="page">Quickstart</a></li><li><a href="reference/status.html">Status and claims</a></li></ul></div><div class="nav-group"><span class="nav-label">Use Paramend</span><ul class="nav-list"><li><a href="developer-journey.html">Developer journey</a></li><li><a href="training.html">Training</a></li><li><a href="deployment.html">Deployment and ONNX</a></li><li><a href="compact.html">Compact archive</a></li><li><a href="python-interop.html">Python interop</a></li><li><a href="ocr.html">OCR</a></li><li><a href="specialists.html">Specialists</a></li><li><a href="complete-perception.html">Complete perception</a></li><li><a href="limitations.html">Known limitations</a></li></ul></div><div class="nav-group"><span class="nav-label">How it works</span><ul class="nav-list"><li><a href="reference/architecture.html">Mirage architecture</a></li><li><a href="reference/module-contract.html">Module contract</a></li></ul></div><div class="nav-group"><span class="nav-label">Reference</span><ul class="nav-list"><li><a href="reference/api.html">Developer API</a></li><li><a href="reference/dependencies.html">Dependencies</a></li><li><a href="reference/provenance.html">Provenance and licences</a></li><li><a href="reference/faq.html">FAQ and troubleshooting</a></li></ul></div><div class="nav-group"><span class="nav-label">Agent routes</span><ul class="nav-list"><li><a href="agents/consumer.html">Consumer brief</a></li><li><a href="agents/contributor.html">Contributor brief</a></li></ul></div><p class="nav-note">Static offline pages. No network requests. <a href="manifest.json">Site manifest</a>.</p></nav><details class="mobile-nav"><summary>Documentation menu</summary><div class="nav-wrap"><div class="nav-group"><span class="nav-label">Start here</span><ul class="nav-list"><li><a href="index.html">Overview</a></li><li><a href="quickstart.html" aria-current="page">Quickstart</a></li><li><a href="reference/status.html">Status and claims</a></li></ul></div><div class="nav-group"><span class="nav-label">Use Paramend</span><ul class="nav-list"><li><a href="developer-journey.html">Developer journey</a></li><li><a href="training.html">Training</a></li><li><a href="deployment.html">Deployment and ONNX</a></li><li><a href="compact.html">Compact archive</a></li><li><a href="python-interop.html">Python interop</a></li><li><a href="ocr.html">OCR</a></li><li><a href="specialists.html">Specialists</a></li><li><a href="complete-perception.html">Complete perception</a></li><li><a href="limitations.html">Known limitations</a></li></ul></div><div class="nav-group"><span class="nav-label">How it works</span><ul class="nav-list"><li><a href="reference/architecture.html">Mirage architecture</a></li><li><a href="reference/module-contract.html">Module contract</a></li></ul></div><div class="nav-group"><span class="nav-label">Reference</span><ul class="nav-list"><li><a href="reference/api.html">Developer API</a></li><li><a href="reference/dependencies.html">Dependencies</a></li><li><a href="reference/provenance.html">Provenance and licences</a></li><li><a href="reference/faq.html">FAQ and troubleshooting</a></li></ul></div><div class="nav-group"><span class="nav-label">Agent routes</span><ul class="nav-list"><li><a href="agents/consumer.html">Consumer brief</a></li><li><a href="agents/contributor.html">Contributor brief</a></li></ul></div></div></details><main id="main" class="main prose" tabindex="-1"><article><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Documentation</a></li><li aria-current="page">Start here</li></ol></nav><header class="page-head"><h1>Quickstart</h1><p class="lede">Walk the supported path from a clean checkout to a trained model, an exported deployment package and an independent verification result. Every command is one you can paste; the placeholders are the only things to change.</p></header><section id="before-you-start" class="anchor-offset">
+<h2>Before you start</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table: Prerequisites for the quickstart path." data-reveal><table><caption>Prerequisites for the quickstart path.</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row" >Rust 1.97.1</th><td >Pinned by <code>rust-toolchain.toml</code>; the checks are run with it.</td></tr><tr><th scope="row" >Linux x86-64</th><td >The only runtime configuration verified by this documentation.</td></tr><tr><th scope="row" >~2 GB RAM and ~3 GB disk</th><td >Build output plus the 216 MB checkpoint; more for your data.</td></tr><tr><th scope="row" >The Mirage checkpoint</th><td >Apache-2.0 under the upstream model card; fetched explicitly, never redistributed.</td></tr><tr><th scope="row" >Your images and annotations</th><td >PNG or JPEG data you supply; nothing is downloaded for you.</td></tr></tbody></table></div><aside class="callout callout--limit"><p class="callout-title">Asset boundary</p><p>The Mirage weights and your data are not part of the source distribution. Fetch or prepare them explicitly, verify their hashes, and keep the original files unchanged. Training itself never touches the network.</p></aside>
+</section>
+<section id="build" class="anchor-offset">
+<h2>Build the CLI and exporter</h2>
+<pre role="region" tabindex="0" aria-label="Build commands" data-lang="bash"><code>git clone &lt;repo&gt; paramend    # or unpack your source archive
+cd paramend
+cargo build --release --bin paramend
+
+# The exporter is a separate workspace, built only when you need it.
+cargo build --release --manifest-path tools/onnx-export/Cargo.toml</code></pre><p><code>cargo build --release --bin paramend</code> builds the library and the <code>paramend</code> CLI. The ONNX exporter lives in its own workspace.</p>
+</section>
+<section id="get-the-checkpoint" class="anchor-offset">
+<h2>Acquire the checkpoint or archive</h2>
+<pre role="region" tabindex="0" aria-label="Explicit asset acquisition" data-lang="bash"><code>python3 scripts/fetch_mirage.py safetensors /absolute/path/mirage.safetensors
+python3 scripts/fetch_mirage.py cact /absolute/path/mirage.cact</code></pre><p>The acquisition script fetches from the pinned revision and verifies the SHA-256 before writing. A mismatch fails before anything is written.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table: Canonical Mirage assets declared Apache-2.0 by the upstream model card; not bundled here." data-reveal><table><caption>Canonical Mirage assets declared Apache-2.0 by the upstream model card; not bundled here.</caption><thead><tr><th scope="col">Asset</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><th scope="row" ><code>mirage.safetensors</code></th><td ><span class="num">216,370,504</span></td><td ><code>6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd</code></td></tr><tr><th scope="row" ><code>mirage.cact</code></th><td ><span class="num">21,611,043</span></td><td ><code>4249a0f7515272ff76b9414bec17d7e7daf84b15b66c7fb4f17fce1e66f9f237</code></td></tr></tbody></table></div><p>The compact archive is a different artifact from the checkpoint — the deployment origin, not a compressed copy you produce yourself. <a href="compact.html">The compact guide</a> covers training and exporting against it. Review the model card before use.</p>
+</section>
+<section id="write-a-config" class="anchor-offset">
+<h2>Write a config</h2>
+<pre role="region" tabindex="0" aria-label="Copy the starting configuration" data-lang="bash"><code>cp examples/mirage-detection/train.toml /path/to/train.toml</code></pre><p>Edit the absolute paths for your data and keep the checkpoint hash explicit:</p><pre role="region" tabindex="0" aria-label="Example train.toml" data-lang="toml"><code>task = &quot;localization&quot;
+strategy = &quot;frozen-encoder&quot;
+backend = &quot;cpu&quot;
+checkpoint = &quot;/absolute/path/mirage.safetensors&quot;
+checkpoint_sha256 = &quot;6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd&quot;
+dataset_root = &quot;/absolute/path/my-data&quot;
+manifest = &quot;/absolute/path/my-data/manifest.json&quot;
+train_split = &quot;train&quot;
+validation_split = &quot;validation&quot;
+output = &quot;/absolute/path/run-001&quot;
+canvas = 64
+batch_size = 1
+optimizer = &quot;adamw&quot;
+learning_rate = 0.001
+weight_decay = 0.0001
+max_steps = 300
+eval_interval = 50
+seed = 11</code></pre><p>Relative paths in this file resolve against <strong>the config file</strong>, not your shell's working directory. That makes a config portable between machines. <code>output</code> must be a directory that does not exist yet: Paramend refuses to write into an existing run, so a second run needs a second directory.</p>
+</section>
+<section id="validate" class="anchor-offset">
+<h2>Validate before spending compute</h2>
+<pre role="region" tabindex="0" aria-label="Validate config and data" data-lang="bash"><code>sha256sum /absolute/path/mirage.safetensors
+./target/release/paramend train /path/to/train.toml --validate-only</code></pre><p><code>--validate-only</code> checks the configuration and dataset; it does not open the checkpoint. It checks, and names the first thing that is wrong:</p><ul><li>config keys and each supported value;</li><li>the adaptation declaration and its resolved trainable and frozen counts;</li><li>every image's hash, decode, width and height in the declared train and validation splits;</li><li>every box's bounds against its image dimensions;</li><li>that no <code>group</code> and no image hash crosses splits.</li></ul><p>The real <code>paramend train</code> run checks the checkpoint file's SHA-256 against <code>checkpoint_sha256</code> before any update. A typical first failure is an image hash mismatch: the manifest records the SHA-256 of the <em>file</em>, and an image re-encoded by another tool has a different one. Regenerate the manifest rather than editing the hash.</p>
+</section>
+<section id="train" class="anchor-offset">
+<h2>Train</h2>
+<pre role="region" tabindex="0" aria-label="Start training" data-lang="bash"><code>./target/release/paramend train /path/to/train.toml</code></pre><p>You get a new run directory:</p><pre role="region" tabindex="0" aria-label="Run directory layout" data-lang="text"><code>run-001/
+  config.toml                 # the config as it was written
+  manifest.json               # dataset manifest used by the run
+  adaptation.json             # resolved strategy, groups and ownership
+  provenance.json             # source, dataset, base hash, feature source, backend
+  predictions/
+    original.json             # validation predictions before training
+    baseline.json             # nearest-neighbour baseline predictions
+    trained.json              # validation predictions of the selected checkpoint
+  history.jsonl               # one line per recorded update
+  checkpoints/
+    weights-step&lt;NNNNNN&gt;.safetensors        # deployable weights only
+    state-step&lt;NNNNNN&gt;.json                 # resumable state, no model values
+    state-step&lt;NNNNNN&gt;.selection.json       # validation selection receipt
+  metrics.json                # metrics, ownership, feature cache, selection, export status
+  report.html                 # portable, opens offline</code></pre><p>Checkpoints and their selection receipts are written every <code>eval_interval</code> and at the final step. A few hundred updates at canvas 64 on CPU is a short local run; exact time depends on your machine. The run prints one progress line per evaluation interval, and <code>history.jsonl</code> records per-update loss, gradient/update norms and elapsed seconds. Open <code>report.html</code> in a browser: it is a single file with the images embedded, so it can be sent to somebody who does not have the dataset.</p>
+</section>
+<section id="evaluate" class="anchor-offset">
+<h2>Evaluate the checkpoint you would ship</h2>
+<pre role="region" tabindex="0" aria-label="Fresh-process evaluation" data-lang="bash"><code>./target/release/paramend evaluate-detection /path/to/train.toml \
+    --state /path/to/run-001/checkpoints/state-step000300.json \
+    --output /path/to/evaluation.json</code></pre><p>This runs in a fresh process, reloads the checkpoint from disk, and re-scores the validation split. If the number differs from the training report, the difference is real and worth understanding before you deploy anything.</p><aside class="callout callout--limit"><p class="callout-title">External checkpoints are different</p><p>Checkpoints produced by the bounded external Python training example carry an external-training receipt, not a Rust <code>TrainingState</code>. Use them with <code>deployment_eval</code> dense evaluation, <code>paramend infer</code>, or the export path; do not call <code>evaluate-detection</code> on them.</p></aside>
+</section>
+<section id="select" class="anchor-offset">
+<h2>Fix the operating point on validation</h2>
+<pre role="region" tabindex="0" aria-label="Select on validation" data-lang="bash"><code>./target/release/paramend select-detection-threshold /path/to/run-001 \
+    --output /path/to/operating-point.json</code></pre><p>This reads <code>run-001/config.toml</code> and <code>run-001/metrics.json</code>, loads the best validation state, and chooses the operating point with maximum validation micro F1 from the recorded operating points. Ties prefer precision, then higher confidence; NMS is fixed. It has no objective flags and never reads a test split. The artifact binds the weights and state hashes, canvas, classes, validation split, manifest hash, chosen point and candidate points.</p><p>The separate legacy <code>paramend threshold</code> command is a binary-classifier-only selector over <code>validation_predictions.json</code> with explicit objective flags; it is not the localization lifecycle selector.</p>
+</section>
+<section id="export" class="anchor-offset">
+<h2>Export</h2>
+<pre role="region" tabindex="0" aria-label="Export a deployment package" data-lang="bash"><code>./target/release/paramend export --export-binary tools/onnx-export/target/release/onnx-export \
+    --model /path/to/run-001/checkpoints/weights-step000300.safetensors \
+    --training-state /path/to/run-001/checkpoints/state-step000300.json \
+    --base-checkpoint /absolute/path/mirage.safetensors \
+    --base-sha256 6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd \
+    --image /path/to/reference.png \
+    --precision fp32 \
+    --output /path/to/deployment</code></pre><p><code>--image</code> has no default on purpose. The package records the model's own output on that exact image so an independent runtime can be checked against it. If the weights came from the external Python example rather than a Rust <code>TrainingState</code>, omit <code>--training-state</code> and pass <code>--base-checkpoint</code> with <code>--base-sha256</code> for composition; see <a href="deployment.html">the deployment guide</a>.</p>
+</section>
+<section id="verify" class="anchor-offset">
+<h2>Verify it independently</h2>
+<pre role="region" tabindex="0" aria-label="Independent verification" data-lang="bash"><code>python3 -m pip install numpy onnx onnxruntime
+python3 /path/to/deployment/verify.py --negative-control \
+    --json /path/to/verification.json</code></pre><p>A passing run prints the encoder activation difference, the final decoded IoU, and the verdict from both error controls. A control that fails to fire is a failure of the check, not a pass: it means the comparison would not have caught an error.</p><pre role="region" tabindex="0" aria-label="Run the package without the crate" data-lang="bash"><code>python3 /path/to/deployment/infer.py /path/to/deployment /path/to/image.png \
+    --output /path/to/predictions.json</code></pre><p>These two scripts use ONNX Runtime. They do not import this crate and do not need it installed, which is the point of the exercise.</p>
+</section>
+<section id="stop-and-resume" class="anchor-offset">
+<h2>Stop and resume</h2>
+<pre role="region" tabindex="0" aria-label="Stop and resume a run" data-lang="bash"><code># 1. Stop at update 20. The config is unchanged.
+./target/release/paramend train /path/to/train.toml --stop-after 20
+
+# 2. Resume the SAME config to its declared max_steps, writing into a new directory.
+cp /path/to/train.toml /path/to/train-resume.toml
+#    edit only output = &quot;/path/to/run-resumed&quot;, then add:
+#    resume = &quot;/path/to/run-001/checkpoints/state-step000020.json&quot;
+./target/release/paramend train /path/to/train-resume.toml</code></pre><p>Resume requires the <strong>same</strong> config (strategy, seed, budget, optimizer, learning rates and adaptation settings), base checkpoint hash, canvas, frozen tensor hash and dataset splits as the run that wrote the state. A mismatch is refused with both values rather than silently producing a trajectory that is neither run. Only the output directory is new. The state records the absolute path of its weights file, so keep the original run directory intact.</p><aside class="callout callout--tested"><p class="callout-title">Verified exact recovery</p><p>Stop-and-resume behaviour is covered by the resume checks. Validate it on your own configuration before relying on a long run; see <a href="training.html#checkpointing-and-resume">Training → Checkpointing and resume</a>.</p></aside>
+</section>
+<section id="next-steps" class="anchor-offset">
+<h2>Use the model from Rust or Python</h2>
+<ul><li><strong>Rust:</strong> depend on <code>paramend</code> with <code>default-features = false</code> and call the training/evaluation API. See <a href="reference/api.html">Developer API</a>.</li><li><strong>Python:</strong> build <code>tools/pybind</code> for tensor inspection, or write a compatible checkpoint or annotation from Python and drive the CLI. See <a href="python-interop.html">Python interop</a>.</li><li><strong>Beyond the quickstart:</strong> the <a href="developer-journey.html">developer journey</a> connects the full Rust and external Python workflow through native, ONNX and compact evaluation. Read <a href="limitations.html">known limitations</a> before making a claim.</li><li><strong>OCR:</strong> after obtaining the pinned checkpoint, the <a href="ocr.html">OCR guide</a> supplies text-detector and reader configs, complete image inference, evaluation and native/ONNX packaging.</li></ul>
+</section><div class="page-meta"><span>Source documents: <a href="../guides/QUICKSTART.md">Quickstart guide</a> · <a href="../guides/TRAINING.md">Training guide</a></span><span>Verified against Paramend v0.1.0 documentation sources</span></div><nav class="page-nav" aria-label="Adjacent pages"><a class="page-nav-prev" href="index.html"><span class="page-nav-label">Previous</span><span class="page-nav-title">Overview</span></a><a class="page-nav-next" href="reference/status.html"><span class="page-nav-label">Next</span><span class="page-nav-title">Status and claims</span></a></nav></article></main><aside class="toc"><nav aria-label="On this page"><p class="toc-title">On this page</p><ul class="toc-list"><li><a href="#before-you-start">Before you start</a></li><li><a href="#build">Build the CLI and exporter</a></li><li><a href="#get-the-checkpoint">Acquire the checkpoint or archive</a></li><li><a href="#write-a-config">Write a config</a></li><li><a href="#validate">Validate before spending compute</a></li><li><a href="#train">Train</a></li><li><a href="#evaluate">Evaluate the checkpoint you would ship</a></li><li><a href="#select">Fix the operating point on validation</a></li><li><a href="#export">Export</a></li><li><a href="#verify">Verify it independently</a></li><li><a href="#stop-and-resume">Stop and resume</a></li><li><a href="#next-steps">Use the model from Rust or Python</a></li></ul></nav></aside></div><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><div class="footer-col"><p class="footer-brand"><a href="index.html">Paramend</a></p><p class="footer-blurb">A Rust-first toolkit for engineering compact multi-capability neural networks around the Mirage architecture. Model weights, datasets and third-party runtimes are acquired explicitly and never bundled.</p></div><div class="footer-col"><h2>Use Paramend</h2><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="developer-journey.html">Developer journey</a></li><li><a href="training.html">Training</a></li><li><a href="deployment.html">Deployment and ONNX</a></li><li><a href="compact.html">Compact archive</a></li><li><a href="ocr.html">OCR</a></li></ul></div><div class="footer-col"><h2>How it works</h2><ul><li><a href="reference/architecture.html">Mirage architecture</a></li><li><a href="reference/module-contract.html">Module contract</a></li><li><a href="reference/api.html">Developer API</a></li><li><a href="reference/dependencies.html">Dependencies</a></li><li><a href="reference/status.html">Status and claims</a></li></ul></div><div class="footer-col"><h2>Project</h2><ul><li><a href="reference/provenance.html">Provenance and licences</a></li><li><a href="limitations.html">Known limitations</a></li><li><a href="reference/faq.html">FAQ and troubleshooting</a></li><li><a href="agents/consumer.html">Consumer agent brief</a></li><li><a href="agents/contributor.html">Contributor agent brief</a></li></ul></div></div><div class="footer-base"><p>Original Paramend source is MIT-licensed. Mirage weights, datasets and images retain their own terms and are not redistributed here. <a href="../../LICENSE">Licence</a> · <a href="../../THIRD_PARTY_NOTICES.md">Third-party notices</a></p><p><a href="../../README.md">Product README</a></p></div></div></footer></body>
+</html>

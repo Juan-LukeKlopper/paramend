@@ -1,0 +1,36 @@
+[workspace]
+
+[package]
+name = "paramend-preview-wasm"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = "off"
+codegen-units = 16
+panic = "abort"
+strip = "debuginfo"
+
+[dependencies]
+# The maintained crate, compiled for the browser target. `study` is off so the
+# SQLite/C-toolchain surface is not in the browser graph.
+paramend = { path = "../../../crates/paramend", default-features = false }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+# Both getrandom major versions are in the graph through Burn/rand. Neither is
+# used by inference. `custom` keeps the wasm module free of a wasm-bindgen JS
+# dependency; the bridge registers a deterministic failure instead of entropy.
+getrandom02 = { package = "getrandom", version = "0.2", features = ["custom"] }
+getrandom03 = { package = "getrandom", version = "0.3" }

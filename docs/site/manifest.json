@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "site": {
+    "name": "Paramend documentation",
+    "product": "Paramend",
+    "product_version": "0.1.0",
+    "entry": "index.html",
+    "offline": true,
+    "runtime_network_required": false,
+    "build_step_required": false
+  },
+  "content_map": {
+    "primary_dimensions": [
+      {
+        "name": "How to use Paramend",
+        "routes": [
+          "quickstart.html",
+          "developer-journey.html",
+          "training.html",
+          "deployment.html",
+          "compact.html",
+          "python-interop.html",
+          "ocr.html",
+          "specialists.html",
+          "complete-perception.html",
+          "limitations.html"
+        ]
+      },
+      {
+        "name": "How Paramend and Mirage work",
+        "routes": [
+          "reference/architecture.html",
+          "reference/module-contract.html",
+          "reference/api.html",
+          "reference/dependencies.html",
+          "reference/provenance.html"
+        ]
+      }
+    ],
+    "claim_status_route": "reference/status.html",
+    "agent_routes": [
+      "agents/consumer.html",
+      "agents/contributor.html"
+    ],
+    "agent_markdown_paths": [
+      "docs/agents/consumer.md",
+      "docs/agents/contributor.md"
+    ],
+    "claim_labels": [
+      "Tested on",
+      "Experimental",
+      "Not tested",
+      "Known issue"
+    ],
+    "verified_platform_scope": "Historical native source checks passed on Pop!_OS, NixOS and Apple M5 at 9bb9742. See revision-specific receipts."
+  },
+  "assets": {
+    "styles": [
+      "assets/site.css"
+    ],
+    "scripts": [
+      "assets/site.js"
+    ],
+    "images": [
+      "assets/mark.svg"
+    ],
+    "fonts": "system fonts only; no webfont files or network font requests",
+    "vendored": []
+  },
+  "accessibility": {
+    "semantic_landmarks": [
+      "header",
+      "nav",
+      "main",
+      "article",
+      "aside",
+      "footer"
+    ],
+    "skip_link": true,
+    "visible_focus_styles": true,
+    "content_without_javascript": true,
+    "reduced_motion_honored": true,
+    "no_essential_content_behind_animation": true,
+    "tables_have_headers": true,
+    "colors_contrast_checked": "WCAG 2.x AA text contrast verified for defined palette pairs; see site README audit notes"
+  },
+  "routes": [
+    {
+      "key": "home",
+      "path": "index.html",
+      "title": "Paramend documentation",
+      "track": "Overview",
+      "description": "Offline documentation for Paramend: how to train, evaluate, compress and deploy Mirage models from Rust, and how the architecture works.",
+      "source_documents": [],
+      "claims_scope": "workflow documentation; see reference/status.html for Tested on / Experimental / Not tested / Known issues"
+    },
+    {
+      "key": "quickstart",
+      "path": "quickstart.html",
+      "title": "Quickstart",
+      "track": "Start here",
+      "description": "Build Paramend, acquire the pinned Mirage checkpoint, validate a config and dataset, train, evaluate, export ONNX and verify it offline.",
+      "source_documents": [
+        "docs/guides/QUICKSTART.md",
+        "docs/guides/TRAINING.md"
+      ],
+      "claims_scope": "workflow instructions from product docs; measured outcomes and platform scope are qualified in reference/status.html"
+    },
+    {
+      "key": "status",
+      "path": "reference/status.html",
+      "title": "Status and claims",
+      "track": "Start here",
+      "description": "Paramend release claims: Tested on, Experimental, Not tested and Known issues, including measured validation rows and host scope.",
+      "source_documents": [
+        "docs/reference/LIMITATIONS.md",
+        "docs/guides/DEPLOYMENT.md",
+        "docs/guides/DEVELOPER_JOURNEY.md",
+        "docs/reference/DEPENDENCIES.md",
+        "docs/release/TESTED_ON.md",
+        "docs/release/KNOWN_ISSUES.md"
+      ],
+      "claims_scope": "claim ledger: Tested on / Experimental / Not tested / Known issue"
+    },
+    {
+      "key": "developer-journey",
+      "path": "developer-journey.html",
+      "title": "Developer journey",
+      "track": "Use Paramend",
+      "description": "End-to-end Paramend developer journey: Rust lifecycle, external PyTorch neck/head training, native, ONNX and compact deployment evaluation.",
+      "source_documents": [
+        "docs/guides/DEVELOPER_JOURNEY.md",
+        "tools/pybind/examples/external_training/README.md",
+        "docs/guides/DEPLOYMENT.md",
+        "docs/guides/COMPACT.md"
+      ],
+      "claims_scope": "workflow instructions and declared boundaries; measured validation rows are scoped on reference/status.html"
+    },
+    {
+      "key": "training",
+      "path": "training.html",
+      "title": "Training",
+      "track": "Use Paramend",
+      "description": "Paramend training guide: config fields, frozen and selective strategies, manifests, checkpoints, resume, evaluation and compact-source learning.",
+      "source_documents": [
+        "docs/guides/TRAINING.md",
+        "docs/unified-training.md",
+        "docs/guides/EXPERIMENTS.md",
+        "docs/guides/DATA_AND_HPO.md"
+      ],
+      "claims_scope": "training interfaces and documented limits; measured strategy and dataset limits are in reference/status.html"
+    },
+    {
+      "key": "deployment",
+      "path": "deployment.html",
+      "title": "Deployment and ONNX",
+      "track": "Use Paramend",
+      "description": "Paramend deployment guide: package contents, preprocessing and postprocessing contracts, verification, full-split ONNX evaluation, F16-stored checkpoints and reproducibility.",
+      "source_documents": [
+        "docs/guides/DEPLOYMENT.md",
+        "docs/guides/COMPACT.md",
+        "docs/reference/LIMITATIONS.md"
+      ],
+      "claims_scope": "package contract and verification limits; platform and quality boundaries are in reference/status.html"
+    },
+    {
+      "key": "compact",
+      "path": "compact.html",
+      "title": "Compact archive",
+      "track": "Use Paramend",
+      "description": "Paramend compact archive guide: original-format CPU execution, precision diagnostics, composed adaptation export, packed evaluation, WASI execution and CQ diagnostics.",
+      "source_documents": [
+        "docs/guides/COMPACT.md",
+        "docs/guides/DEPLOYMENT.md",
+        "docs/MIRAGE_MODULE_CONTRACT.md"
+      ],
+      "claims_scope": "compact execution, adaptation and WASI scope; host and quality limits are in reference/status.html"
+    },
+    {
+      "key": "python-interop",
+      "path": "python-interop.html",
+      "title": "Python interop",
+      "track": "Use Paramend",
+      "description": "Python inspection bindings, checkpoint round trip, annotation manifests and the bounded external PyTorch training example.",
+      "source_documents": [
+        "docs/guides/PYTHON_INTEROP.md",
+        "tools/pybind/examples/external_training/README.md",
+        "tools/pybind/examples/external_checkpoint_roundtrip.py"
+      ],
+      "claims_scope": "inspection and example boundaries; quality and platform limits are in reference/status.html"
+    },
+    {
+      "key": "ocr",
+      "path": "ocr.html",
+      "title": "OCR",
+      "track": "Use Paramend",
+      "description": "Paramend OCR guide: annotations, text detector training, reader adaptation, complete-image inference, independent evaluation, ONNX packaging and CPU reader options.",
+      "source_documents": [
+        "docs/guides/OCR.md",
+        "docs/reference/LIMITATIONS.md",
+        "examples/mirage-ocr/text.toml",
+        "examples/mirage-ocr/reader.toml"
+      ],
+      "claims_scope": "OCR workflow and bounded measured scope; quality limits are explicit in reference/status.html and limitations.html"
+    },
+    {
+      "key": "specialists",
+      "path": "specialists.html",
+      "title": "Specialists",
+      "track": "Use Paramend",
+      "description": "Paramend specialist artifacts: capability contracts, derivation, selective loading, measurement, supplied-crop OCR and WASI execution.",
+      "source_documents": [
+        "docs/guides/SPECIALISTS.md",
+        "docs/MIRAGE_MODULE_CONTRACT.md",
+        "contracts/mirage-adaptation.md",
+        "contracts/specialists/text-localisation.json"
+      ],
+      "claims_scope": "artifact contract mechanics; mechanical success is separate from learned quality evidence"
+    },
+    {
+      "key": "complete-perception",
+      "path": "complete-perception.html",
+      "title": "Complete perception",
+      "track": "Use Paramend",
+      "description": "Complete pretrained Mirage execution with paramend describe: Rust API, DescribeOptions, bounded forms, result contract, compact reference and limits.",
+      "source_documents": [
+        "docs/guides/COMPLETE_PERCEPTION.md",
+        "docs/MIRAGE_ARCHITECTURE.md",
+        "docs/guides/COMPACT.md"
+      ],
+      "claims_scope": "pretrained execution and form contract; bounded reconstruction evidence only, not semantic quality"
+    },
+    {
+      "key": "limitations",
+      "path": "limitations.html",
+      "title": "Known limitations",
+      "track": "Use Paramend",
+      "description": "Paramend known limitations: model quality, training, deployment, OCR, complete perception, compact archives and GPU numerical scope.",
+      "source_documents": [
+        "docs/reference/LIMITATIONS.md",
+        "docs/reference/DEVELOPER_API.md"
+      ],
+      "claims_scope": "explicit limitations and negative evidence; keep alongside every capability claim"
+    },
+    {
+      "key": "architecture",
+      "path": "reference/architecture.html",
+      "title": "Mirage architecture",
+      "track": "How it works",
+      "description": "Mirage architecture map: preprocessing, stem, body, HConvGLU, attention, neck, detection, masks, reader, region memory, semantic decoder and auxiliary heads.",
+      "source_documents": [
+        "docs/MIRAGE_ARCHITECTURE.md",
+        "docs/MIRAGE_MODULE_CONTRACT.md"
+      ],
+      "claims_scope": "architecture map and reference semantics; not a claim of training support or model quality"
+    },
+    {
+      "key": "module-contract",
+      "path": "reference/module-contract.html",
+      "title": "Module contract",
+      "track": "How it works",
+      "description": "Mirage native module contract: verified reference semantics for Walsh matrices, band, HConvGLU, conv3, dwconv, pw, zc_norm, stem and body block.",
+      "source_documents": [
+        "docs/MIRAGE_MODULE_CONTRACT.md",
+        "docs/MIRAGE_ARCHITECTURE.md"
+      ],
+      "claims_scope": "verified operator semantics and ownership boundaries; GPU/full-training limits remain explicit"
+    },
+    {
+      "key": "api",
+      "path": "reference/api.html",
+      "title": "Developer API",
+      "track": "Reference",
+      "description": "Paramend developer API map: public modules, feature flags (cpu, study, gpu-wgpu), core workflows, invariants, errors and external consumers.",
+      "source_documents": [
+        "docs/reference/DEVELOPER_API.md",
+        "docs/reference/DEPENDENCIES.md"
+      ],
+      "claims_scope": "public API map; source/build checks on the primary host are recorded in reference/status.html"
+    },
+    {
+      "key": "dependencies",
+      "path": "reference/dependencies.html",
+      "title": "Dependencies",
+      "track": "Reference",
+      "description": "Paramend dependency and portability review: toolchain 1.97.1, feature matrix, key crate versions, cargo audit findings and platform support notes.",
+      "source_documents": [
+        "docs/reference/DEPENDENCIES.md",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "claims_scope": "point-in-time dependency and compile-check observations; runtime claims are in reference/status.html"
+    },
+    {
+      "key": "provenance",
+      "path": "reference/provenance.html",
+      "title": "Provenance and licences",
+      "track": "Reference",
+      "description": "Paramend provenance and licences: MIT original source, Apache-2.0 Oasis portions, Pillow MIT-CMU resampler, zlib attribution, model and dataset terms.",
+      "source_documents": [
+        "docs/reference/PROVENANCE.md",
+        "THIRD_PARTY_NOTICES.md",
+        "LICENSE"
+      ],
+      "claims_scope": "engineering provenance, not legal clearance; open rights questions are listed explicitly"
+    },
+    {
+      "key": "faq",
+      "path": "reference/faq.html",
+      "title": "FAQ and troubleshooting",
+      "track": "Reference",
+      "description": "Paramend FAQ and troubleshooting: toolchain, checkpoints, data leaks, training, evaluation, export, verification and resource errors.",
+      "source_documents": [
+        "docs/guides/FAQ.md",
+        "docs/reference/LIMITATIONS.md"
+      ],
+      "claims_scope": "error behaviour and workarounds derived from product docs"
+    },
+    {
+      "key": "agent-consumer",
+      "path": "agents/consumer.html",
+      "title": "Consumer brief",
+      "track": "Agent routes",
+      "description": "Agent route for Paramend consumers: supported command routes, safe workflow order and honesty boundaries, linking to docs/agents/consumer.md.",
+      "source_documents": [
+        "docs/agents/consumer.md",
+        "docs/agents/contributor.md",
+        "README.md"
+      ],
+      "claims_scope": "agent route to the supported workflow; status and limitations remain authoritative in reference/status.html and limitations.html"
+    },
+    {
+      "key": "agent-contributor",
+      "path": "agents/contributor.html",
+      "title": "Contributor brief",
+      "track": "Agent routes",
+      "description": "Agent route for Paramend contributors: source-of-truth order, build/test/lint commands, frozen contracts, strict verification and documentation checks.",
+      "source_documents": [
+        "docs/agents/contributor.md",
+        "docs/agents/consumer.md",
+        "CONTRIBUTING.md"
+      ],
+      "claims_scope": "agent route to contribution conventions and checks; product docs and source remain authoritative"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3206,
+      "sha256": "da50924b4c40e2129bfa3b2e89f7034970d0d015743ea190e3ad1945e5940f9f"
+    },
+    {
+      "path": "agents/consumer.html",
+      "bytes": 17791,
+      "sha256": "07a0d8974e1442ae49441dd8f47a079faa71bf406766ce9ae9bbf8520d771848"
+    },
+    {
+      "path": "agents/contributor.html",
+      "bytes": 23911,
+      "sha256": "f243acf7c67777722c614289b42979f8456a56e7dccbb4a07d615360f2aac1ad"
+    },
+    {
+      "path": "assets/mark.svg",
+      "bytes": 394,
+      "sha256": "91c4ccd25a829f93160511ccd221e328282d74c940ad439cdb102e10a79aaed1"
+    },
+    {
+      "path": "assets/site.css",
+      "bytes": 30670,
+      "sha256": "0e46f577ef24de0110b015e6c838dc77109fc829c80cbf3cd8ad7ec6fc909fd2"
+    },
+    {
+      "path": "assets/site.js",
+      "bytes": 4446,
+      "sha256": "653260042550dd681e1bfcb1d260014f56fe2c6bef4d2ea78d860fe999a5598d"
+    },
+    {
+      "path": "compact.html",
+      "bytes": 21457,
+      "sha256": "6523ab08cb0c9188c3c8ad5de988c28713245baee50eaf37cb579d8fad3383cd"
+    },
+    {
+      "path": "complete-perception.html",
+      "bytes": 22176,
+      "sha256": "5b944b752df0e0ec7a2017f9af140048305ca10abe591956398bb6c75722d33f"
+    },
+    {
+      "path": "deployment.html",
+      "bytes": 29136,
+      "sha256": "12e943180afc69eab00401d82a58a144ef94ff656ae98dca6206605af2af706c"
+    },
+    {
+      "path": "developer-journey.html",
+      "bytes": 36420,
+      "sha256": "eb315568fbf98f19178bdcd6280c03b506bf57bf4f0b00d655db79a44d53106b"
+    },
+    {
+      "path": "index.html",
+      "bytes": 21347,
+      "sha256": "945374089d83a7811800e8ea35afc4cce0302bc7440492d7714d732055395674"
+    },
+    {
+      "path": "limitations.html",
+      "bytes": 28181,
+      "sha256": "5d2e074de9dd37c9b697d008bc5c29c0719d9f9eff278e6b9d5854d942867010"
+    },
+    {
+      "path": "ocr.html",
+      "bytes": 23435,
+      "sha256": "b1c8e121707ae7c51a7460c6c25bc612d131645f53323064621bf01c8a8c8751"
+    },
+    {
+      "path": "python-interop.html",
+      "bytes": 19253,
+      "sha256": "61f34157c32624ad654d67897c70a332abcfff5a27195762df9b418aeadce2fa"
+    },
+    {
+      "path": "quickstart.html",
+      "bytes": 23194,
+      "sha256": "eea4ede0b8fa0bf536255db373a30eb04b3bb100ef0ef181e52eb7384dca20ac"
+    },
+    {
+      "path": "reference/api.html",
+      "bytes": 15021,
+      "sha256": "301f92d329e01705df4c066cd8af00f85dd8010382f83716920be7830e43d8f2"
+    },
+    {
+      "path": "reference/architecture.html",
+      "bytes": 16507,
+      "sha256": "5f1d20fe315be1610580d8b1a063fecd8f7055a30f8d0f6cfc2d880ad23044d9"
+    },
+    {
+      "path": "reference/dependencies.html",
+      "bytes": 15718,
+      "sha256": "45d9e279bda8a7c4bb76491e156b10a00bc917e73f8cc8f31e94c6058bafc758"
+    },
+    {
+      "path": "reference/faq.html",
+      "bytes": 21267,
+      "sha256": "62aff74e05722d3ed8386c57cc1ae412afa9e3eac504e8f03890fe21693d86a9"
+    },
+    {
+      "path": "reference/module-contract.html",
+      "bytes": 17618,
+      "sha256": "e2110247cdf662be0b01f4ac244a7ce12485589b13e6655e3e2e24feb6a0a856"
+    },
+    {
+      "path": "reference/provenance.html",
+      "bytes": 17651,
+      "sha256": "64ebad773bc3cc70bf96fda97ccc5da5b901ae721ab6c951d02520f28fc50004"
+    },
+    {
+      "path": "reference/status.html",
+      "bytes": 30503,
+      "sha256": "73c8cbb061ac8cfe0795df6eef8b31fc6156a2c803d83f709851367d4921403d"
+    },
+    {
+      "path": "specialists.html",
+      "bytes": 21744,
+      "sha256": "63869654f18be484071a0d5e970b8b35a80888e48ff203b927b16ca076ed007c"
+    },
+    {
+      "path": "training.html",
+      "bytes": 35258,
+      "sha256": "e008477740e24594ba1d89b198e55fd4fb076015712567115af2e32026d960d3"
+    }
+  ],
+  "manifest_self_hash": "excluded (a file cannot contain its own SHA-256)"
+}

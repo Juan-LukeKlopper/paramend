@@ -1,0 +1,50 @@
+[package]
+name = "paramend-external-consumer"
+default-run = "paramend-external-consumer"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# =============================================================================================
+# An EXTERNAL consumer of `paramend`. This directory is its own workspace on purpose.
+# =============================================================================================
+#
+# `[workspace]` with no members does two things, both load-bearing:
+#
+#   1. It stops Cargo walking up from `tools/external-consumer/` to the repository root, so this
+#      crate is NOT a member of the Paramend workspace and is resolved as the
+#      outside application it is meant to simulate. A crate that inherited the workspace would
+#      inherit `[workspace.lints]` and a `Cargo.lock` it did not choose, and the proof that "a
+#      stranger can depend on this" would be weaker.
+#   2. It keeps this crate's build off the mainline build graph, so nothing here can perturb the
+#      concurrent builds or their `cargo test` results.
+#
+# `default-features = false` is the point of the whole exercise: this consumer takes the model
+# layer and NOT the study layer, so `rusqlite`, `libsqlite3-sys` and the C toolchain are absent
+# from its dependency graph. `cargo tree -i libsqlite3-sys` in this directory errors, which is the
+# proof. See `run.sh` for the exact commands and `README.md` for the observed output.
+[workspace]
+
+[dependencies]
+paramend = { path = "../../crates/paramend", default-features = false }
+
+# The consumer's own Burn dependency, exactly as an outside application would declare it. It must
+# match the `=0.20.1` pin the library uses, because the library's public API is generic over
+# `burn::tensor::backend::Backend` and a version skew would be a type conflict rather than a
+# resolution error. This is the one piece of coupling a consumer cannot avoid, and it is stated
+# in `docs/reference/DEVELOPER_API.md` under "what is not there".
+burn = { version = "=0.20.1", default-features = false, features = ["ndarray", "autodiff"] }
+
+# Consumer-side plumbing, not library requirements.
+anyhow = "1"
+# Used only to hash the checkpoint before trusting it — the consumer's own provenance check, not
+# something the library performs on its behalf.
+sha2 = "0.10"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+debug = 0

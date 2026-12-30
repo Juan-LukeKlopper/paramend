@@ -1,0 +1,13 @@
+schema_version = 1
+features = "datasets/mirage-frozen-v1.json"
+output = "runs"
+hidden = []
+activation = "relu"
+dropout = 0.0
+learning_rate = 0.001
+optimizer = "sgd"
+weight_decay = 0.0
+epochs = 1
+batch_size = 240
+seed = 42
+gradient_clip = 1000000000.0

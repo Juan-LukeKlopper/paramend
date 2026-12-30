@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "paramend-specialist",
+  "name": "supplied-crop-ocr",
+  "source_archive_sha256": "4249a0f7515272ff76b9414bec17d7e7daf84b15b66c7fb4f17fce1e66f9f237",
+  "retained": [
+    "supplied_crop_ocr"
+  ],
+  "optimised": [
+    "supplied_crop_ocr"
+  ],
+  "ignored": [
+    "object_localisation",
+    "text_localisation",
+    "automatic_ocr",
+    "instance_segmentation",
+    "semantic_forms"
+  ],
+  "evaluation": [
+    "supplied-crop character error rate and exact match on the procedural joint validation split",
+    "execution without any encoder or neck component present"
+  ],
+  "resource_objectives": [
+    "reduce stored archive bytes to the reader graph plus the container",
+    "load at all with no encoder and no neck"
+  ],
+  "artifact_sha256": "de0e52cee39173120869059045a0c657ae4348b74a544de7d13637acd27a0bd1"
+}

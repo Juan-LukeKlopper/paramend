@@ -1,0 +1,3790 @@
+{
+  "pe_gate": {
+    "record": 318,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "stem/w0": {
+    "record": 319,
+    "shape": [
+      3,
+      3,
+      3,
+      32
+    ],
+    "transpose": false
+  },
+  "stem/norm_0/scale": {
+    "record": 320,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "stem/dw_1": {
+    "record": 321,
+    "shape": [
+      3,
+      3,
+      1,
+      32
+    ],
+    "transpose": false
+  },
+  "stem/pw_1/kernel": {
+    "record": 322,
+    "shape": [
+      32,
+      64
+    ],
+    "transpose": false
+  },
+  "stem/norm_1/scale": {
+    "record": 323,
+    "shape": [
+      64
+    ],
+    "transpose": false
+  },
+  "stem/dw_2": {
+    "record": 324,
+    "shape": [
+      3,
+      3,
+      1,
+      64
+    ],
+    "transpose": false
+  },
+  "stem/pw_2/kernel": {
+    "record": 325,
+    "shape": [
+      64,
+      128
+    ],
+    "transpose": false
+  },
+  "stem/norm_2/scale": {
+    "record": 326,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "stem/dw_3": {
+    "record": 327,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "stem/pw_3/kernel": {
+    "record": 328,
+    "shape": [
+      128,
+      256
+    ],
+    "transpose": false
+  },
+  "stem/norm_3/scale": {
+    "record": 329,
+    "shape": [
+      256
+    ],
+    "transpose": false
+  },
+  "stem/dw_4": {
+    "record": 330,
+    "shape": [
+      3,
+      3,
+      1,
+      256
+    ],
+    "transpose": false
+  },
+  "stem/pw_4/kernel": {
+    "record": 331,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": false
+  },
+  "stem/norm_4/scale": {
+    "record": 332,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/mix_norm/scale": {
+    "record": 333,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/mix/dw_value": {
+    "record": 334,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/mix/b_value": {
+    "record": 335,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/mix/dw_gate": {
+    "record": 336,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/mix/b_gate": {
+    "record": 337,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/mix/dw_down": {
+    "record": 338,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/hconv_norm/scale": {
+    "record": 339,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/hconv/gate_conv": {
+    "record": 340,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_0/hconv/gate_bias": {
+    "record": 341,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/hconv/value_conv": {
+    "record": 342,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_0/hconv/out_conv": {
+    "record": 343,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_0/grn/gamma": {
+    "record": 344,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_0/grn/beta": {
+    "record": 345,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/mix_norm/scale": {
+    "record": 346,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/mix/dw_value": {
+    "record": 347,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/mix/b_value": {
+    "record": 348,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/mix/dw_gate": {
+    "record": 349,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/mix/b_gate": {
+    "record": 350,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/mix/dw_down": {
+    "record": 351,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/hconv_norm/scale": {
+    "record": 352,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/hconv/gate_conv": {
+    "record": 353,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_1/hconv/gate_bias": {
+    "record": 354,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/hconv/value_conv": {
+    "record": 355,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_1/hconv/out_conv": {
+    "record": 356,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_1/grn/gamma": {
+    "record": 357,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_1/grn/beta": {
+    "record": 358,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/mix_norm/scale": {
+    "record": 359,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/mix/dw_value": {
+    "record": 360,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/mix/b_value": {
+    "record": 361,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/mix/dw_gate": {
+    "record": 362,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/mix/b_gate": {
+    "record": 363,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/mix/dw_down": {
+    "record": 364,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/hconv_norm/scale": {
+    "record": 365,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/hconv/gate_conv": {
+    "record": 366,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_2/hconv/gate_bias": {
+    "record": 367,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/hconv/value_conv": {
+    "record": 368,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_2/hconv/out_conv": {
+    "record": 369,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_2/grn/gamma": {
+    "record": 370,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_2/grn/beta": {
+    "record": 371,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/mix_norm/scale": {
+    "record": 372,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/mix/dw_value": {
+    "record": 373,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/mix/b_value": {
+    "record": 374,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/mix/dw_gate": {
+    "record": 375,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/mix/b_gate": {
+    "record": 376,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/mix/dw_down": {
+    "record": 377,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/hconv_norm/scale": {
+    "record": 378,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/hconv/gate_conv": {
+    "record": 379,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_3/hconv/gate_bias": {
+    "record": 380,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/hconv/value_conv": {
+    "record": 381,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_3/hconv/out_conv": {
+    "record": 382,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_3/grn/gamma": {
+    "record": 383,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_3/grn/beta": {
+    "record": 384,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/mix_norm/scale": {
+    "record": 385,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/mix/dw_value": {
+    "record": 386,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/mix/b_value": {
+    "record": 387,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/mix/dw_gate": {
+    "record": 388,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/mix/b_gate": {
+    "record": 389,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/mix/dw_down": {
+    "record": 390,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/hconv_norm/scale": {
+    "record": 391,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/hconv/gate_conv": {
+    "record": 392,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_4/hconv/gate_bias": {
+    "record": 393,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/hconv/value_conv": {
+    "record": 394,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_4/hconv/out_conv": {
+    "record": 395,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_4/grn/gamma": {
+    "record": 396,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_4/grn/beta": {
+    "record": 397,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/mix_norm/scale": {
+    "record": 398,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/mix/dw_value": {
+    "record": 399,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/mix/b_value": {
+    "record": 400,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/mix/dw_gate": {
+    "record": 401,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/mix/b_gate": {
+    "record": 402,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/mix/dw_down": {
+    "record": 403,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/hconv_norm/scale": {
+    "record": 404,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/hconv/gate_conv": {
+    "record": 405,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_5/hconv/gate_bias": {
+    "record": 406,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/hconv/value_conv": {
+    "record": 407,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_5/hconv/out_conv": {
+    "record": 408,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_5/grn/gamma": {
+    "record": 409,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_5/grn/beta": {
+    "record": 410,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/mix_norm/scale": {
+    "record": 411,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/mix/dw_value": {
+    "record": 412,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/mix/b_value": {
+    "record": 413,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/mix/dw_gate": {
+    "record": 414,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/mix/b_gate": {
+    "record": 415,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/mix/dw_down": {
+    "record": 416,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/hconv_norm/scale": {
+    "record": 417,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/hconv/gate_conv": {
+    "record": 418,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_6/hconv/gate_bias": {
+    "record": 419,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/hconv/value_conv": {
+    "record": 420,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_6/hconv/out_conv": {
+    "record": 421,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_6/grn/gamma": {
+    "record": 422,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_6/grn/beta": {
+    "record": 423,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/mix_norm/scale": {
+    "record": 424,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/mix/dw_value": {
+    "record": 425,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/mix/b_value": {
+    "record": 426,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/mix/dw_gate": {
+    "record": 427,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/mix/b_gate": {
+    "record": 428,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/mix/dw_down": {
+    "record": 429,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/hconv_norm/scale": {
+    "record": 430,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/hconv/gate_conv": {
+    "record": 431,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_7/hconv/gate_bias": {
+    "record": 432,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/hconv/value_conv": {
+    "record": 433,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_7/hconv/out_conv": {
+    "record": 434,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_7/grn/gamma": {
+    "record": 435,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_7/grn/beta": {
+    "record": 436,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/mix_norm/scale": {
+    "record": 437,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/mix/dw_value": {
+    "record": 438,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/mix/b_value": {
+    "record": 439,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/mix/dw_gate": {
+    "record": 440,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/mix/b_gate": {
+    "record": 441,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/mix/dw_down": {
+    "record": 442,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/hconv_norm/scale": {
+    "record": 443,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/hconv/gate_conv": {
+    "record": 444,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_8/hconv/gate_bias": {
+    "record": 445,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/hconv/value_conv": {
+    "record": 446,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_8/hconv/out_conv": {
+    "record": 447,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_8/grn/gamma": {
+    "record": 448,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_8/grn/beta": {
+    "record": 449,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/mix_norm/scale": {
+    "record": 450,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/mix/dw_value": {
+    "record": 451,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/mix/b_value": {
+    "record": 452,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/mix/dw_gate": {
+    "record": 453,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/mix/b_gate": {
+    "record": 454,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/mix/dw_down": {
+    "record": 455,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/hconv_norm/scale": {
+    "record": 456,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/hconv/gate_conv": {
+    "record": 457,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_9/hconv/gate_bias": {
+    "record": 458,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/hconv/value_conv": {
+    "record": 459,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_9/hconv/out_conv": {
+    "record": 460,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_9/grn/gamma": {
+    "record": 461,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_9/grn/beta": {
+    "record": 462,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/mix_norm/scale": {
+    "record": 463,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/mix/dw_value": {
+    "record": 464,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/mix/b_value": {
+    "record": 465,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/mix/dw_gate": {
+    "record": 466,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/mix/b_gate": {
+    "record": 467,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/mix/dw_down": {
+    "record": 468,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/hconv_norm/scale": {
+    "record": 469,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/hconv/gate_conv": {
+    "record": 470,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_10/hconv/gate_bias": {
+    "record": 471,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/hconv/value_conv": {
+    "record": 472,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_10/hconv/out_conv": {
+    "record": 473,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_10/grn/gamma": {
+    "record": 474,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_10/grn/beta": {
+    "record": 475,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/mix_norm/scale": {
+    "record": 476,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/mix/dw_value": {
+    "record": 477,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/mix/b_value": {
+    "record": 478,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/mix/dw_gate": {
+    "record": 479,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/mix/b_gate": {
+    "record": 480,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/mix/dw_down": {
+    "record": 481,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/hconv_norm/scale": {
+    "record": 482,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/hconv/gate_conv": {
+    "record": 483,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_11/hconv/gate_bias": {
+    "record": 484,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/hconv/value_conv": {
+    "record": 485,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_11/hconv/out_conv": {
+    "record": 486,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_11/grn/gamma": {
+    "record": 487,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_11/grn/beta": {
+    "record": 488,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/mix_norm/scale": {
+    "record": 489,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/mix/dw_value": {
+    "record": 490,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/mix/b_value": {
+    "record": 491,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/mix/dw_gate": {
+    "record": 492,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/mix/b_gate": {
+    "record": 493,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/mix/dw_down": {
+    "record": 494,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/hconv_norm/scale": {
+    "record": 495,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/hconv/gate_conv": {
+    "record": 496,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_12/hconv/gate_bias": {
+    "record": 497,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/hconv/value_conv": {
+    "record": 498,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_12/hconv/out_conv": {
+    "record": 499,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_12/grn/gamma": {
+    "record": 500,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_12/grn/beta": {
+    "record": 501,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/mix_norm/scale": {
+    "record": 502,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/mix/dw_value": {
+    "record": 503,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/mix/b_value": {
+    "record": 504,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/mix/dw_gate": {
+    "record": 505,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/mix/b_gate": {
+    "record": 506,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/mix/dw_down": {
+    "record": 507,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/hconv_norm/scale": {
+    "record": 508,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/hconv/gate_conv": {
+    "record": 509,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_13/hconv/gate_bias": {
+    "record": 510,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/hconv/value_conv": {
+    "record": 511,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_13/hconv/out_conv": {
+    "record": 512,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_13/grn/gamma": {
+    "record": 513,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_13/grn/beta": {
+    "record": 514,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/mix_norm/scale": {
+    "record": 515,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/mix/dw_value": {
+    "record": 516,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/mix/b_value": {
+    "record": 517,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/mix/dw_gate": {
+    "record": 518,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/mix/b_gate": {
+    "record": 519,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/mix/dw_down": {
+    "record": 520,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/hconv_norm/scale": {
+    "record": 521,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/hconv/gate_conv": {
+    "record": 522,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_14/hconv/gate_bias": {
+    "record": 523,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/hconv/value_conv": {
+    "record": 524,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_14/hconv/out_conv": {
+    "record": 525,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_14/grn/gamma": {
+    "record": 526,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_14/grn/beta": {
+    "record": 527,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/mix_norm/scale": {
+    "record": 528,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/mix/dw_value": {
+    "record": 529,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/mix/b_value": {
+    "record": 530,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/mix/dw_gate": {
+    "record": 531,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/mix/b_gate": {
+    "record": 532,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/mix/dw_down": {
+    "record": 533,
+    "shape": [
+      3,
+      3,
+      1,
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/hconv_norm/scale": {
+    "record": 534,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/hconv/gate_conv": {
+    "record": 535,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_15/hconv/gate_bias": {
+    "record": 536,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/hconv/value_conv": {
+    "record": 537,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_15/hconv/out_conv": {
+    "record": 538,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "body_15/grn/gamma": {
+    "record": 539,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "body_15/grn/beta": {
+    "record": 540,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_0/attn_norm/scale": {
+    "record": 541,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_0/self_attn/q_proj/kernel": {
+    "record": 542,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_0/self_attn/k_proj/kernel": {
+    "record": 543,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_0/self_attn/v_proj/kernel": {
+    "record": 544,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_0/self_attn/gate_proj/kernel": {
+    "record": 545,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_0/self_attn/out_proj/kernel": {
+    "record": 546,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_0/self_attn/q_norm/scale": {
+    "record": 547,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_0/self_attn/k_norm/scale": {
+    "record": 548,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_0/post_attn_norm/scale": {
+    "record": 549,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_0/attn_gate": {
+    "record": 550,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_0/hconv_norm/scale": {
+    "record": 551,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_0/hconv/gate_conv": {
+    "record": 552,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_0/hconv/gate_bias": {
+    "record": 553,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_0/hconv/value_conv": {
+    "record": 554,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_0/hconv/out_conv": {
+    "record": 555,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_1/attn_norm/scale": {
+    "record": 556,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_1/self_attn/q_proj/kernel": {
+    "record": 557,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_1/self_attn/k_proj/kernel": {
+    "record": 558,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_1/self_attn/v_proj/kernel": {
+    "record": 559,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_1/self_attn/gate_proj/kernel": {
+    "record": 560,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_1/self_attn/out_proj/kernel": {
+    "record": 561,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_1/self_attn/q_norm/scale": {
+    "record": 562,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_1/self_attn/k_norm/scale": {
+    "record": 563,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_1/post_attn_norm/scale": {
+    "record": 564,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_1/attn_gate": {
+    "record": 565,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_1/hconv_norm/scale": {
+    "record": 566,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_1/hconv/gate_conv": {
+    "record": 567,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_1/hconv/gate_bias": {
+    "record": 568,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_1/hconv/value_conv": {
+    "record": 569,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_1/hconv/out_conv": {
+    "record": 570,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_2/attn_norm/scale": {
+    "record": 571,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_2/self_attn/q_proj/kernel": {
+    "record": 572,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_2/self_attn/k_proj/kernel": {
+    "record": 573,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_2/self_attn/v_proj/kernel": {
+    "record": 574,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_2/self_attn/gate_proj/kernel": {
+    "record": 575,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_2/self_attn/out_proj/kernel": {
+    "record": 576,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_2/self_attn/q_norm/scale": {
+    "record": 577,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_2/self_attn/k_norm/scale": {
+    "record": 578,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_2/post_attn_norm/scale": {
+    "record": 579,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_2/attn_gate": {
+    "record": 580,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_2/hconv_norm/scale": {
+    "record": 581,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_2/hconv/gate_conv": {
+    "record": 582,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_2/hconv/gate_bias": {
+    "record": 583,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_2/hconv/value_conv": {
+    "record": 584,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_2/hconv/out_conv": {
+    "record": 585,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_3/attn_norm/scale": {
+    "record": 586,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_3/self_attn/q_proj/kernel": {
+    "record": 587,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_3/self_attn/k_proj/kernel": {
+    "record": 588,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_3/self_attn/v_proj/kernel": {
+    "record": 589,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_3/self_attn/gate_proj/kernel": {
+    "record": 590,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_3/self_attn/out_proj/kernel": {
+    "record": 591,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_3/self_attn/q_norm/scale": {
+    "record": 592,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_3/self_attn/k_norm/scale": {
+    "record": 593,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_3/post_attn_norm/scale": {
+    "record": 594,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_3/attn_gate": {
+    "record": 595,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_3/hconv_norm/scale": {
+    "record": 596,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_3/hconv/gate_conv": {
+    "record": 597,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_3/hconv/gate_bias": {
+    "record": 598,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_3/hconv/value_conv": {
+    "record": 599,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_3/hconv/out_conv": {
+    "record": 600,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_4/attn_norm/scale": {
+    "record": 601,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_4/self_attn/q_proj/kernel": {
+    "record": 602,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_4/self_attn/k_proj/kernel": {
+    "record": 603,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_4/self_attn/v_proj/kernel": {
+    "record": 604,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_4/self_attn/gate_proj/kernel": {
+    "record": 605,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_4/self_attn/out_proj/kernel": {
+    "record": 606,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_4/self_attn/q_norm/scale": {
+    "record": 607,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_4/self_attn/k_norm/scale": {
+    "record": 608,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_4/post_attn_norm/scale": {
+    "record": 609,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_4/attn_gate": {
+    "record": 610,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_4/hconv_norm/scale": {
+    "record": 611,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_4/hconv/gate_conv": {
+    "record": 612,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_4/hconv/gate_bias": {
+    "record": 613,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_4/hconv/value_conv": {
+    "record": 614,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_4/hconv/out_conv": {
+    "record": 615,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_5/attn_norm/scale": {
+    "record": 616,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_5/self_attn/q_proj/kernel": {
+    "record": 617,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_5/self_attn/k_proj/kernel": {
+    "record": 618,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_5/self_attn/v_proj/kernel": {
+    "record": 619,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_5/self_attn/gate_proj/kernel": {
+    "record": 620,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_5/self_attn/out_proj/kernel": {
+    "record": 621,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_5/self_attn/q_norm/scale": {
+    "record": 622,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_5/self_attn/k_norm/scale": {
+    "record": 623,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_5/post_attn_norm/scale": {
+    "record": 624,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_5/attn_gate": {
+    "record": 625,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_5/hconv_norm/scale": {
+    "record": 626,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_5/hconv/gate_conv": {
+    "record": 627,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_5/hconv/gate_bias": {
+    "record": 628,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_5/hconv/value_conv": {
+    "record": 629,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_5/hconv/out_conv": {
+    "record": 630,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_6/attn_norm/scale": {
+    "record": 631,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_6/self_attn/q_proj/kernel": {
+    "record": 632,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_6/self_attn/k_proj/kernel": {
+    "record": 633,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_6/self_attn/v_proj/kernel": {
+    "record": 634,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_6/self_attn/gate_proj/kernel": {
+    "record": 635,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_6/self_attn/out_proj/kernel": {
+    "record": 636,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_6/self_attn/q_norm/scale": {
+    "record": 637,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_6/self_attn/k_norm/scale": {
+    "record": 638,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_6/post_attn_norm/scale": {
+    "record": 639,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_6/attn_gate": {
+    "record": 640,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_6/hconv_norm/scale": {
+    "record": 641,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_6/hconv/gate_conv": {
+    "record": 642,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_6/hconv/gate_bias": {
+    "record": 643,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_6/hconv/value_conv": {
+    "record": 644,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_6/hconv/out_conv": {
+    "record": 645,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_7/attn_norm/scale": {
+    "record": 646,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_7/self_attn/q_proj/kernel": {
+    "record": 647,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_7/self_attn/k_proj/kernel": {
+    "record": 648,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_7/self_attn/v_proj/kernel": {
+    "record": 649,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_7/self_attn/gate_proj/kernel": {
+    "record": 650,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_7/self_attn/out_proj/kernel": {
+    "record": 651,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_7/self_attn/q_norm/scale": {
+    "record": 652,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_7/self_attn/k_norm/scale": {
+    "record": 653,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_7/post_attn_norm/scale": {
+    "record": 654,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_7/attn_gate": {
+    "record": 655,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_7/hconv_norm/scale": {
+    "record": 656,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_7/hconv/gate_conv": {
+    "record": 657,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_7/hconv/gate_bias": {
+    "record": 658,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_7/hconv/value_conv": {
+    "record": 659,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_7/hconv/out_conv": {
+    "record": 660,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_8/attn_norm/scale": {
+    "record": 661,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_8/self_attn/q_proj/kernel": {
+    "record": 662,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_8/self_attn/k_proj/kernel": {
+    "record": 663,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_8/self_attn/v_proj/kernel": {
+    "record": 664,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_8/self_attn/gate_proj/kernel": {
+    "record": 665,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_8/self_attn/out_proj/kernel": {
+    "record": 666,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_8/self_attn/q_norm/scale": {
+    "record": 667,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_8/self_attn/k_norm/scale": {
+    "record": 668,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_8/post_attn_norm/scale": {
+    "record": 669,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_8/attn_gate": {
+    "record": 670,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_8/hconv_norm/scale": {
+    "record": 671,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_8/hconv/gate_conv": {
+    "record": 672,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_8/hconv/gate_bias": {
+    "record": 673,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_8/hconv/value_conv": {
+    "record": 674,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_8/hconv/out_conv": {
+    "record": 675,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_9/attn_norm/scale": {
+    "record": 676,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_9/self_attn/q_proj/kernel": {
+    "record": 677,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_9/self_attn/k_proj/kernel": {
+    "record": 678,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_9/self_attn/v_proj/kernel": {
+    "record": 679,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_9/self_attn/gate_proj/kernel": {
+    "record": 680,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_9/self_attn/out_proj/kernel": {
+    "record": 681,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_9/self_attn/q_norm/scale": {
+    "record": 682,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_9/self_attn/k_norm/scale": {
+    "record": 683,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_9/post_attn_norm/scale": {
+    "record": 684,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_9/attn_gate": {
+    "record": 685,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_9/hconv_norm/scale": {
+    "record": 686,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_9/hconv/gate_conv": {
+    "record": 687,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_9/hconv/gate_bias": {
+    "record": 688,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_9/hconv/value_conv": {
+    "record": 689,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_9/hconv/out_conv": {
+    "record": 690,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_10/attn_norm/scale": {
+    "record": 691,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_10/self_attn/q_proj/kernel": {
+    "record": 692,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_10/self_attn/k_proj/kernel": {
+    "record": 693,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_10/self_attn/v_proj/kernel": {
+    "record": 694,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_10/self_attn/gate_proj/kernel": {
+    "record": 695,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_10/self_attn/out_proj/kernel": {
+    "record": 696,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_10/self_attn/q_norm/scale": {
+    "record": 697,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_10/self_attn/k_norm/scale": {
+    "record": 698,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_10/post_attn_norm/scale": {
+    "record": 699,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_10/attn_gate": {
+    "record": 700,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_10/hconv_norm/scale": {
+    "record": 701,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_10/hconv/gate_conv": {
+    "record": 702,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_10/hconv/gate_bias": {
+    "record": 703,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_10/hconv/value_conv": {
+    "record": 704,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_10/hconv/out_conv": {
+    "record": 705,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_11/attn_norm/scale": {
+    "record": 706,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_11/self_attn/q_proj/kernel": {
+    "record": 707,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": true
+  },
+  "top_11/self_attn/k_proj/kernel": {
+    "record": 708,
+    "shape": [
+      512,
+      32
+    ],
+    "transpose": true
+  },
+  "top_11/self_attn/v_proj/kernel": {
+    "record": 709,
+    "shape": [
+      512,
+      64
+    ],
+    "transpose": true
+  },
+  "top_11/self_attn/gate_proj/kernel": {
+    "record": 710,
+    "shape": [
+      512,
+      256
+    ],
+    "transpose": true
+  },
+  "top_11/self_attn/out_proj/kernel": {
+    "record": 711,
+    "shape": [
+      256,
+      512
+    ],
+    "transpose": true
+  },
+  "top_11/self_attn/q_norm/scale": {
+    "record": 712,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_11/self_attn/k_norm/scale": {
+    "record": 713,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "top_11/post_attn_norm/scale": {
+    "record": 714,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_11/attn_gate": {
+    "record": 715,
+    "shape": [
+      1
+    ],
+    "transpose": false
+  },
+  "top_11/hconv_norm/scale": {
+    "record": 716,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_11/hconv/gate_conv": {
+    "record": 717,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_11/hconv/gate_bias": {
+    "record": 718,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "top_11/hconv/value_conv": {
+    "record": 719,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "top_11/hconv/out_conv": {
+    "record": 720,
+    "shape": [
+      512,
+      65
+    ],
+    "transpose": false
+  },
+  "enc_norm/scale": {
+    "record": 721,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "registers": {
+    "record": 722,
+    "shape": [
+      4,
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_0/scale": {
+    "record": 723,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_1/scale": {
+    "record": 724,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_2/scale": {
+    "record": 725,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_3/scale": {
+    "record": 726,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_4/scale": {
+    "record": 727,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_5/scale": {
+    "record": 728,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_6/scale": {
+    "record": 729,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_7/scale": {
+    "record": 730,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_8/scale": {
+    "record": 731,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_9/scale": {
+    "record": 732,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_10/scale": {
+    "record": 733,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_norm_11/scale": {
+    "record": 734,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "level_gates": {
+    "record": 735,
+    "shape": [
+      12,
+      512
+    ],
+    "transpose": false
+  },
+  "dense/coarse/kernel": {
+    "record": 736,
+    "shape": [
+      512,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/fine/kernel": {
+    "record": 737,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/mid/kernel": {
+    "record": 738,
+    "shape": [
+      256,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/neck_norm/scale": {
+    "record": 739,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/neck_dw": {
+    "record": 740,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/neck_pw/kernel": {
+    "record": 741,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/block_norm_0/scale": {
+    "record": 742,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/dw_0": {
+    "record": 743,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/pw_0/kernel": {
+    "record": 744,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/block_norm_1/scale": {
+    "record": 745,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/dw_1": {
+    "record": 746,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/pw_1/kernel": {
+    "record": 747,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/block_norm_2/scale": {
+    "record": 748,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/dw_2": {
+    "record": 749,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/pw_2/kernel": {
+    "record": 750,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/final_norm/scale": {
+    "record": 751,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/out/kernel": {
+    "record": 752,
+    "shape": [
+      128,
+      10
+    ],
+    "transpose": false
+  },
+  "dense/bias": {
+    "record": 753,
+    "shape": [
+      10
+    ],
+    "transpose": false
+  },
+  "dense/edge/kernel": {
+    "record": 754,
+    "shape": [
+      64,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_norm_0/scale": {
+    "record": 755,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_dw_0": {
+    "record": 756,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_pw_0/kernel": {
+    "record": 757,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_norm_1/scale": {
+    "record": 758,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_dw_1": {
+    "record": 759,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_pw_1/kernel": {
+    "record": 760,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/proto_final_norm/scale": {
+    "record": 761,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/protos/kernel": {
+    "record": 762,
+    "shape": [
+      128,
+      32
+    ],
+    "transpose": false
+  },
+  "dense/coef_norm_0/scale": {
+    "record": 763,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef_dw_0": {
+    "record": 764,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef_pw_0/kernel": {
+    "record": 765,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef_norm_1/scale": {
+    "record": 766,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef_dw_1": {
+    "record": 767,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef_pw_1/kernel": {
+    "record": 768,
+    "shape": [
+      128,
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef_final_norm/scale": {
+    "record": 769,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "dense/coef/kernel": {
+    "record": 770,
+    "shape": [
+      128,
+      32
+    ],
+    "transpose": false
+  },
+  "slot_proj/kernel": {
+    "record": 771,
+    "shape": [
+      192,
+      512
+    ],
+    "transpose": false
+  },
+  "slot_norm/scale": {
+    "record": 772,
+    "shape": [
+      512
+    ],
+    "transpose": false
+  },
+  "slot_pool/kernel": {
+    "record": 773,
+    "shape": [
+      512,
+      512
+    ],
+    "transpose": true
+  },
+  "reader/w0": {
+    "record": 774,
+    "shape": [
+      3,
+      3,
+      3,
+      32
+    ],
+    "transpose": false
+  },
+  "reader/stage_norm_0/scale": {
+    "record": 775,
+    "shape": [
+      32
+    ],
+    "transpose": false
+  },
+  "reader/dw_0": {
+    "record": 776,
+    "shape": [
+      3,
+      3,
+      1,
+      32
+    ],
+    "transpose": false
+  },
+  "reader/pw_0/kernel": {
+    "record": 777,
+    "shape": [
+      32,
+      64
+    ],
+    "transpose": true
+  },
+  "reader/stage_norm_1/scale": {
+    "record": 778,
+    "shape": [
+      64
+    ],
+    "transpose": false
+  },
+  "reader/dw_1": {
+    "record": 779,
+    "shape": [
+      3,
+      3,
+      1,
+      64
+    ],
+    "transpose": false
+  },
+  "reader/pw_1/kernel": {
+    "record": 780,
+    "shape": [
+      64,
+      128
+    ],
+    "transpose": true
+  },
+  "reader/stage_norm_2/scale": {
+    "record": 781,
+    "shape": [
+      128
+    ],
+    "transpose": false
+  },
+  "reader/dw_2": {
+    "record": 782,
+    "shape": [
+      3,
+      3,
+      1,
+      128
+    ],
+    "transpose": false
+  },
+  "reader/pw_2/kernel": {
+    "record": 783,
+    "shape": [
+      128,
+      384
+    ],
+    "transpose": true
+  },
+  "reader/stage_norm_3/scale": {
+    "record": 784,
+    "shape": [
+      384
+    ],
+    "transpose": false
+  },
+  "reader/norm_0/scale": {
+    "record": 785,
+    "shape": [
+      384
+    ],
+    "transpose": false
+  },
+  "reader/mix_0": {
+    "record": 786,
+    "shape": [
+      1,
+      5,
+      1,
+      384
+    ],
+    "transpose": false
+  },
+  "reader/up_0/kernel": {
+    "record": 787,
+    "shape": [
+      384,
+      768
+    ],
+    "transpose": true
+  },
+  "reader/down_0/kernel": {
+    "record": 788,
+    "shape": [
+      384,
+      384
+    ],
+    "transpose": true
+  },
+  "reader/norm_1/scale": {
+    "record": 789,
+    "shape": [
+      384
+    ],
+    "transpose": false
+  },
+  "reader/mix_1": {
+    "record": 790,
+    "shape": [
+      1,
+      5,
+      1,
+      384
+    ],
+    "transpose": false
+  },
+  "reader/up_1/kernel": {
+    "record": 791,
+    "shape": [
+      384,
+      768
+    ],
+    "transpose": true
+  },
+  "reader/down_1/kernel": {
+    "record": 792,
+    "shape": [
+      384,
+      384
+    ],
+    "transpose": true
+  },
+  "reader/norm_2/scale": {
+    "record": 793,
+    "shape": [
+      384
+    ],
+    "transpose": false
+  },
+  "reader/mix_2": {
+    "record": 794,
+    "shape": [
+      1,
+      5,
+      1,
+      384
+    ],
+    "transpose": false
+  },
+  "reader/up_2/kernel": {
+    "record": 795,
+    "shape": [
+      384,
+      768
+    ],
+    "transpose": true
+  },
+  "reader/down_2/kernel": {
+    "record": 796,
+    "shape": [
+      384,
+      384
+    ],
+    "transpose": true
+  },
+  "reader/norm_3/scale": {
+    "record": 797,
+    "shape": [
+      384
+    ],
+    "transpose": false
+  },
+  "reader/mix_3": {
+    "record": 798,
+    "shape": [
+      1,
+      5,
+      1,
+      384
+    ],
+    "transpose": false
+  },
+  "reader/up_3/kernel": {
+    "record": 799,
+    "shape": [
+      384,
+      768
+    ],
+    "transpose": true
+  },
+  "reader/down_3/kernel": {
+    "record": 800,
+    "shape": [
+      384,
+      384
+    ],
+    "transpose": true
+  },
+  "reader/final_norm/scale": {
+    "record": 801,
+    "shape": [
+      384
+    ],
+    "transpose": false
+  },
+  "reader/out/kernel": {
+    "record": 802,
+    "shape": [
+      384,
+      307
+    ],
+    "transpose": true
+  },
+  "reader/out/bias": {
+    "record": 803,
+    "shape": [
+      307
+    ],
+    "transpose": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "paramend-specialist",
+  "name": "text-localisation",
+  "source_archive_sha256": "4249a0f7515272ff76b9414bec17d7e7daf84b15b66c7fb4f17fce1e66f9f237",
+  "retained": [
+    "text_localisation",
+    "object_localisation"
+  ],
+  "optimised": [
+    "text_localisation"
+  ],
+  "ignored": [
+    "supplied_crop_ocr",
+    "automatic_ocr",
+    "instance_segmentation",
+    "semantic_forms"
+  ],
+  "evaluation": [
+    "text proposal recall and AP50 at pixel IoU 0.5 on the procedural joint validation split",
+    "object proposal recall at pixel IoU 0.5 on the same split"
+  ],
+  "resource_objectives": [
+    "reduce stored archive bytes by removing the reader, mask, region-memory and decoder payloads",
+    "avoid allocating or decoding the semantic decoder and the reader at load time"
+  ],
+  "artifact_sha256": "f4682f3178aed33e938bfe90f1ab62e4398505fb9e486a91eea1a4ca3af998a2"
+}

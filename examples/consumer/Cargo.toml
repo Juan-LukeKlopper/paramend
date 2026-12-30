@@ -1,0 +1,17 @@
+[package]
+name = "paramend-consumer"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# This crate is deliberately outside the Paramend workspace. It consumes the
+# published library surface the way a different Rust application would, so a
+# change that only works from inside the workspace fails here.
+[workspace]
+
+[dependencies]
+paramend = { path = "../../crates/paramend", default-features = false }
+anyhow = "1"
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg"] }
+serde_json = "1"

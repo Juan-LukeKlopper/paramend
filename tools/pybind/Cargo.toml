@@ -1,0 +1,17 @@
+[package]
+name = "paramend-py"
+version = "0.1.0"
+edition = "2024"
+license = "MIT AND Apache-2.0"
+publish = false
+
+[lib]
+name = "paramend_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+paramend = { path = "../../crates/paramend" }
+pyo3 = { version = "0.30", features = ["extension-module"] }
+serde_json = "1"
+
+[workspace]

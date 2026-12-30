@@ -1,0 +1,22 @@
+# Short lines only: output projection training; long-line inference is separate.
+task = "text-recognition"
+strategy = "frozen-encoder"
+backend = "cpu"
+checkpoint = "../../datasets/mirage/mirage.safetensors"
+checkpoint_sha256 = "6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd"
+dataset_root = "../../datasets/ocr"
+manifest = "../../datasets/ocr/reader-manifest.json"
+train_split = "train"
+validation_split = "validation"
+output = "../../runs/text-reader"
+canvas = 320
+batch_size = 1
+optimizer = "adamw"
+learning_rate = 0.00001
+weight_decay = 0.0
+max_steps = 200
+eval_interval = 50
+seed = 15
+decoder = "ctc-greedy"
+confidence = 0.05
+primary_metric = "recognition_cer"

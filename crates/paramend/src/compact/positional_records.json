@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "purpose": "Per-layer positional FP16 records for semantic decoder tensors with no name-bound record. The selected record is the one the compact decoder reads at that layer; exact value identity is required at each selected record.",
+  "source": "Generated from the pinned archive and original checkpoint identities recorded in archive_sha256 and origin_sha256; no private path.",
+  "archive_sha256": "4249a0f7515272ff76b9414bec17d7e7daf84b15b66c7fb4f17fce1e66f9f237",
+  "origin_sha256": "6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd",
+  "families": {
+    "stack/layers/block/ZCRMSNorm_0/scale": [
+      1,
+      28,
+      55,
+      82,
+      109,
+      136,
+      163,
+      190
+    ],
+    "stack/layers/block/attn_gate": [
+      13,
+      40,
+      67,
+      94,
+      121,
+      148,
+      175,
+      202
+    ],
+    "stack/layers/block/cross_attn/k_norm/scale": [
+      245,
+      255,
+      265,
+      275,
+      285,
+      295,
+      305,
+      315
+    ],
+    "stack/layers/block/cross_attn/q_norm/scale": [
+      244,
+      254,
+      264,
+      274,
+      284,
+      294,
+      304,
+      314
+    ],
+    "stack/layers/block/cross_gate": [
+      247,
+      257,
+      267,
+      277,
+      287,
+      297,
+      307,
+      317
+    ],
+    "stack/layers/block/cross_norm/scale": [
+      238,
+      248,
+      258,
+      268,
+      278,
+      288,
+      298,
+      308
+    ],
+    "stack/layers/block/hadamard_mlp/b2": [
+      17,
+      44,
+      71,
+      98,
+      125,
+      152,
+      179,
+      206
+    ],
+    "stack/layers/block/hadamard_mlp/cond_u": [
+      27,
+      54,
+      81,
+      108,
+      135,
+      162,
+      189,
+      216
+    ],
+    "stack/layers/block/hadamard_mlp/cond_v": [
+      26,
+      53,
+      80,
+      107,
+      134,
+      161,
+      188,
+      215
+    ],
+    "stack/layers/block/hadamard_mlp/d1": [
+      15,
+      42,
+      69,
+      96,
+      123,
+      150,
+      177,
+      204
+    ],
+    "stack/layers/block/hadamard_mlp/d2": [
+      16,
+      43,
+      70,
+      97,
+      124,
+      151,
+      178,
+      205
+    ],
+    "stack/layers/block/hadamard_mlp/d3": [
+      18,
+      45,
+      72,
+      99,
+      126,
+      153,
+      180,
+      207
+    ],
+    "stack/layers/block/hadamard_mlp/d4": [
+      19,
+      46,
+      73,
+      100,
+      127,
+      154,
+      181,
+      208
+    ],
+    "stack/layers/block/hadamard_mlp/w1a": [
+      20,
+      47,
+      74,
+      101,
+      128,
+      155,
+      182,
+      209
+    ],
+    "stack/layers/block/hadamard_mlp/w1b": [
+      21,
+      48,
+      75,
+      102,
+      129,
+      156,
+      183,
+      210
+    ],
+    "stack/layers/block/hadamard_mlp/w2a": [
+      22,
+      49,
+      76,
+      103,
+      130,
+      157,
+      184,
+      211
+    ],
+    "stack/layers/block/hadamard_mlp/w2b": [
+      23,
+      50,
+      77,
+      104,
+      131,
+      158,
+      185,
+      212
+    ],
+    "stack/layers/block/hadamard_mlp/w3a": [
+      24,
+      51,
+      78,
+      105,
+      132,
+      159,
+      186,
+      213
+    ],
+    "stack/layers/block/hadamard_mlp/w3b": [
+      25,
+      52,
+      79,
+      106,
+      133,
+      160,
+      187,
+      214
+    ],
+    "stack/layers/block/post_attn_norm/scale": [
+      12,
+      39,
+      66,
+      93,
+      120,
+      147,
+      174,
+      201
+    ],
+    "stack/layers/block/post_cross_norm/scale": [
+      246,
+      256,
+      266,
+      276,
+      286,
+      296,
+      306,
+      316
+    ],
+    "stack/layers/block/pre_hada_norm/scale": [
+      14,
+      41,
+      68,
+      95,
+      122,
+      149,
+      176,
+      203
+    ],
+    "stack/layers/block/self_attn/k_norm/scale": [
+      9,
+      36,
+      63,
+      90,
+      117,
+      144,
+      171,
+      198
+    ],
+    "stack/layers/block/self_attn/k_taps": [
+      6,
+      33,
+      60,
+      87,
+      114,
+      141,
+      168,
+      195
+    ],
+    "stack/layers/block/self_attn/q_norm/scale": [
+      8,
+      35,
+      62,
+      89,
+      116,
+      143,
+      170,
+      197
+    ],
+    "stack/layers/block/self_attn/q_taps": [
+      5,
+      32,
+      59,
+      86,
+      113,
+      140,
+      167,
+      194
+    ],
+    "stack/layers/block/self_attn/v_taps": [
+      7,
+      34,
+      61,
+      88,
+      115,
+      142,
+      169,
+      196
+    ]
+  },
+  "genuinely_absent": [
+    "stack/mhc_a_post",
+    "stack/mhc_a_pre",
+    "stack/mhc_a_res",
+    "stack/mhc_b_post",
+    "stack/mhc_b_pre",
+    "stack/mhc_b_res",
+    "engrams_0/taps",
+    "engrams_1/taps"
+  ],
+  "conflicts": [
+    {
+      "tensor": "stack/layers/block/attn_gate",
+      "decoder_records": [
+        13,
+        40,
+        67,
+        94,
+        121,
+        148,
+        175,
+        202
+      ],
+      "layer_collisions": [
+        {
+          "layer": 6,
+          "selected": 175,
+          "also_exact": [
+            202
+          ]
+        },
+        {
+          "layer": 7,
+          "selected": 202,
+          "also_exact": [
+            175
+          ]
+        }
+      ],
+      "resolution": "the decoder formula selects the read record; the extra match is an FP16 value collision"
+    }
+  ],
+  "note": "Generated from the exact-identity receipt and the decoder access formula. Every record is claimed by exactly one family. FP16 value collisions are resolved by the record the decoder reads, never by the first match."
+}

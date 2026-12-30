@@ -1,0 +1,143 @@
+[package]
+name = "paramend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Train, evaluate, specialize and deploy compact multifaceted neural networks, starting with Mirage"
+readme = "README.md"
+keywords = ["machine-learning", "neural-network", "onnx", "training", "computer-vision"]
+categories = ["science", "computer-vision"]
+# A repository URL is deliberately absent: remote publication metadata has not been approved. Adding one
+# is a publication blocker, not an oversight -- see docs/reference/LIMITATIONS.md.
+#
+# Do not publish this crate until that URL exists and the checkpoint story is settled: a
+# consumer who runs `cargo add paramend` and finds that every supported entry point needs a
+# 216 MB third-party download has been led into a dead end by the packaging rather than by the
+# code.
+publish = false
+# Exclude local evidence and generated corpora from any package that ever is produced. Most are
+# already gitignored; this is the belt to that braces, because `cargo package` follows tracked
+# files rather than the working tree. The reviewed examples are part of the package, and the
+# package-local licence and notice copies in this directory are included with the sources.
+exclude = [
+    "tests/",
+    "docs/",
+    "**/*.safetensors",
+    "**/*.onnx",
+]
+
+# ---------------------------------------------------------------------------------------------
+# Cargo features.
+#
+# Before this table existed the crate had `features: {}` — `cargo metadata` reported an empty
+# map — so `--no-default-features` disabled exactly nothing. `rusqlite` was a hard dependency
+# with the `bundled` feature, which means `libsqlite3-sys`'s build script ran `cc::Build` over
+# 269,376 lines / 9.1 MB of vendored SQLite for *every* consumer on *every* target. It was the
+# only `-sys` crate in the 156-package default graph, and the only reason a consumer of the
+# model layer needed a C toolchain.
+#
+# The model layer never touches SQLite: only `src/train.rs` and `src/lifecycle.rs` name
+# `rusqlite`, and every module that computes (`bench`, `model`, `encoder`, `neck`, `stem`,
+# `body`, `hconvglu*`, `detection`, `mask`, `reader`, `optim`, `batch`, `ctc`,
+# `depthwise_wgrad`) has zero references. So the study surface is a feature, not a rewrite.
+#
+# `default` is deliberately unchanged in *effect*: a consumer who says nothing still gets the
+# CPU backend and the SQLite-backed study lifecycle, so no existing build changes behaviour.
+# The point of the change is that a consumer can now opt out:
+#
+#     paramend = { version = "0.1", default-features = false, features = ["cpu"] }
+#
+# and get a graph with no C toolchain in it at all. `tools/external-consumer` is the worked
+# example; `docs/reference/DEVELOPER_API.md` is the reference.
+# ---------------------------------------------------------------------------------------------
+[features]
+default = ["cpu", "study"]
+
+# The pure-Rust CPU backend (`burn-ndarray`). Always compiled: `burn` declares `ndarray`
+# unconditionally below because model-layer modules name `NdArray` in non-test code
+# (`src/export.rs:81`, `src/export.rs:1152`), and gating it would require `cfg` edits in files
+# this lane does not own. The feature therefore names an always-on capability rather than
+# switching one off; with `--no-default-features` a consumer still gets the complete CPU model
+# layer. It exists so `default` reads truthfully and so a future backend-selection change has a
+# name to attach to instead of re-shaping the table then.
+cpu = []
+
+# The wgpu GPU backend, **off by default**. The portable core's value is that it has no vendor
+# dependency, so this never enters a default graph.
+#
+# `dep:burn-wgpu` is the crate's own named dependency, pinned to `std` + `webgpu` — the exact
+# configuration every GPU number in this repository was measured with.
+# `burn/wgpu` additionally turns on Burn's own optional `burn-wgpu` dependency, so a consumer
+# that enables `paramend/gpu-wgpu` gets `burn::backend::Wgpu` and `burn::backend::wgpu::*`
+# aliases without re-declaring Burn's backend itself. Feature unification makes Burn's
+# `default-features = false` view of `burn-wgpu` and this declaration one crate instance, so the
+# `std`/`webgpu` features above apply to it. To select a different graphics API, add
+# `burn/vulkan` or `burn/metal` in the consumer manifest (or call `burn::backend::wgpu::init_setup`
+# at runtime); this feature does not hard-code one.
+gpu-wgpu = ["dep:burn-wgpu", "burn/wgpu"]
+
+# The study surface: training runs, the experiment lifecycle, stale-run recovery and the
+# `experiments.sqlite` ledger. This is what pulls `libsqlite3-sys` and therefore a C compiler.
+study = ["dep:rusqlite"]
+
+[[bin]]
+name = "paramend"
+path = "src/main.rs"
+
+[dependencies]
+burn = { version = "=0.20.1", default-features = false, features = ["ndarray", "autodiff"] }
+# Enable std only on the backends and core components we use.
+# Burn's umbrella std feature also resolves unused Candle and ZIP dependencies.
+burn-core = { version = "=0.20.1", default-features = false, features = ["std"] }
+burn-ndarray = { version = "=0.20.1", default-features = false, features = ["std"] }
+burn-autodiff = { version = "=0.20.1", default-features = false, features = ["std"] }
+burn-nn = { version = "=0.20.1", default-features = false, features = ["std"] }
+burn-optim = { version = "=0.20.1", default-features = false, features = ["std"] }
+# Optional: reachable only through `gpu-wgpu`. Not a default dependency, so no consumer's graph
+# grows a vendor GPU stack by accident.
+burn-wgpu = { version = "=0.20.1", default-features = false, features = ["std", "webgpu"], optional = true }
+anyhow = "1"
+# `clap` is used by `src/main.rs` only (the `paramend` binary), and the binary is always built, so
+# this stays non-optional. Gating it would break `cargo build` for the default feature set —
+# the one thing this lane must not do. The C-toolchain blocker was `rusqlite`, not `clap`.
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg"] }
+# `toml` is used by `src/config.rs` in non-test code (`Config::load`), which is part of the model
+# layer, so it is not gated either.
+toml = "0.8"
+sha2 = "0.10"
+hex = "0.4"
+# Optional: reachable only through `study`. This is the C-toolchain dependency.
+rusqlite = { version = "0.41", features = ["bundled"], optional = true }
+safetensors = "0.5"
+rand = "0.8"
+rand_chacha = "0.3"
+tracing = "0.1"
+# `tracing-subscriber` is `src/main.rs` only, so it follows `clap`.
+tracing-subscriber = "0.3"
+thiserror = "2"
+
+[package.metadata.docs.rs]
+# Build the docs with the study surface present but without the vendor GPU stack: docs.rs has no
+# GPU and `burn-wgpu` would only slow the doc build.
+features = ["cpu", "study"]
+
+[lints]
+workspace = true
+
+[build-dependencies]
+sha2 = "0.10"
+
+[[example]]
+name = "packed_decoder_probe"
+path = "examples/packed_decoder_probe.rs"
+
+[[example]]
+name = "grounded_benchmark_probe"
+path = "examples/grounded_benchmark_probe.rs"
+
+[[example]]
+name = "independent_choices_probe"
+path = "examples/independent_choices_probe.rs"

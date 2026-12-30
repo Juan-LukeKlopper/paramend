@@ -1,0 +1,7 @@
+# Tested locally with numpy 2.5.3, onnx 1.23.2, onnxruntime 1.32.0,
+# safetensors 0.8.0, torch 2.13.0+cu130 (CPUExecutionProvider / CPU tensors only).
+numpy
+onnx
+onnxruntime
+safetensors
+torch

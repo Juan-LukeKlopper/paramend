@@ -1,0 +1,10 @@
+[env]
+# Burn 0.20.1's autodiff client keeps graphs in a process-global locator and
+# runs an orphan cleaner after every backward pass. Independent graphs created
+# by parallel unit tests can be collected while another test is still using
+# them; the observed symptom is an intermittent missing leaf gradient
+# (`dense/coarse/kernel` "absent from the backward pass") in the batch
+# accumulation tests. A serial harness is the deterministic default here.
+# This changes test scheduling only; it does not change any arithmetic. A
+# production process trains one graph at a time.
+RUST_TEST_THREADS = "1"

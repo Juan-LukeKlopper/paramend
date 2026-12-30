@@ -1,0 +1,28 @@
+# Original compact frozen features and decoded FP32 neck/head master.
+# Replace dataset paths. Each output directory must be new.
+#
+# Acquire the archive first (hash-verified, Apache-2.0, never redistributed here):
+#   python3 scripts/fetch_mirage.py cact /absolute/path/mirage.cact
+# Inspect the resolved groups before training:
+#   paramend adaptation /path/to/train-compact.toml
+task = "object-localization"
+strategy = "frozen-encoder"
+backend = "cpu"
+checkpoint_format = "compact"
+checkpoint = "/absolute/path/mirage.cact"
+checkpoint_sha256 = "4249a0f7515272ff76b9414bec17d7e7daf84b15b66c7fb4f17fce1e66f9f237"
+dataset_root = "/absolute/path/my-data"
+manifest = "/absolute/path/my-data/manifest.json"
+train_split = "train"
+validation_split = "validation"
+output = "/absolute/path/my-compact-localizer"
+canvas = 64
+batch_size = 1
+optimizer = "adamw"
+learning_rate = 0.001
+weight_decay = 0.0001
+max_steps = 1000
+eval_interval = 250
+seed = 11
+decoder = "valid-object"
+primary_metric = "proposal_ap50"

@@ -1,0 +1,56 @@
+# Paramend ONNX export — deployment packaging and verification driver.
+#
+# A **separate package** with its own `[workspace]`, exactly like the other
+# standalone tool workspaces. It path-depends on `../../crates/paramend` for its **public**
+# API only (weight shape maps, `Encoder::forward_dense`, `neck`, `raw_head`, `decode`), so this
+# crate is a real external consumer: if a public item it needs disappears, the package stops
+# building.
+#
+# The crate writes the two-graph image-to-boxes package:
+#
+#   encoder.onnx        image + 5 scale masks -> E, S16, S8     (Strategy A, graph 1)
+#   neck_head.onnx      E, S16, S8 + 2 masks  -> dense, raw    (Strategy A, graph 2)
+#   manifest.json, preprocessing.json, postprocessing.json, labels.json, hashes.json,
+#   verify.py, README.md
+#
+# plus the native reference this package is verified against:
+#
+#   native_reference.json   the crate's own end-to-end output (image -> decoded boxes) on the
+#                           same input, so `verify.py` can compare FINAL outputs, not features.
+#
+# `src/proto.rs`, `src/graph.rs` and `src/ops.rs` are maintained copies of the encoder emitter
+# modules, so the package is buildable from this crate alone and the copies are auditable
+# against their upstream. Copying rather than shelling out to another binary is deliberate.
+[workspace]
+
+[package]
+name = "paramend-onnx-export"
+version = "0.1.0"
+edition = "2024"
+license = "MIT AND Apache-2.0 AND MIT-CMU"
+publish = false
+
+[dependencies]
+paramend = { path = "../../crates/paramend" }
+burn = { version = "=0.20.1", default-features = false, features = ["ndarray"] }
+anyhow = "1"
+safetensors = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+# PNG decode only. `default-features = false` drops the JPEG/GIF/TIFF/WebP decoders and the
+# rayon pool: the package's preprocessing contract is 8-bit PNG + the four Pillow modes the
+# frozen pipeline reads (RGB/RGBA/L/LA), nothing else.
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

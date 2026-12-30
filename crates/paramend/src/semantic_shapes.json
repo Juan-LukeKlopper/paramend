@@ -1,0 +1,247 @@
+{
+  "embedding/embedding": [
+    8299,
+    512
+  ],
+  "engrams_0/embedding": [
+    4,
+    18432,
+    128
+  ],
+  "engrams_0/key_proj/kernel": [
+    512,
+    512
+  ],
+  "engrams_0/taps": [
+    4,
+    512
+  ],
+  "engrams_0/value_proj/kernel": [
+    512,
+    512
+  ],
+  "engrams_1/embedding": [
+    4,
+    18432,
+    128
+  ],
+  "engrams_1/key_proj/kernel": [
+    512,
+    512
+  ],
+  "engrams_1/taps": [
+    4,
+    512
+  ],
+  "engrams_1/value_proj/kernel": [
+    512,
+    512
+  ],
+  "stack/final_norm/scale": [
+    512
+  ],
+  "stack/layers/block/ZCRMSNorm_0/scale": [
+    8,
+    512
+  ],
+  "stack/layers/block/attn_gate": [
+    8
+  ],
+  "stack/layers/block/cross_attn/gate_proj/kernel": [
+    8,
+    512,
+    512
+  ],
+  "stack/layers/block/cross_attn/k_norm/scale": [
+    8,
+    48
+  ],
+  "stack/layers/block/cross_attn/k_proj/kernel": [
+    8,
+    512,
+    384
+  ],
+  "stack/layers/block/cross_attn/out_proj/kernel": [
+    8,
+    512,
+    512
+  ],
+  "stack/layers/block/cross_attn/q_norm/scale": [
+    8,
+    48
+  ],
+  "stack/layers/block/cross_attn/q_proj/kernel": [
+    8,
+    512,
+    384
+  ],
+  "stack/layers/block/cross_attn/v_proj/kernel": [
+    8,
+    512,
+    512
+  ],
+  "stack/layers/block/cross_gate": [
+    8
+  ],
+  "stack/layers/block/cross_norm/scale": [
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/b2": [
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/cond_u": [
+    8,
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/cond_v": [
+    8,
+    512,
+    8
+  ],
+  "stack/layers/block/hadamard_mlp/d1": [
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/d2": [
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/d3": [
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/d4": [
+    8,
+    512
+  ],
+  "stack/layers/block/hadamard_mlp/w1a": [
+    8,
+    16,
+    16
+  ],
+  "stack/layers/block/hadamard_mlp/w1b": [
+    8,
+    32,
+    32
+  ],
+  "stack/layers/block/hadamard_mlp/w2a": [
+    8,
+    16,
+    16
+  ],
+  "stack/layers/block/hadamard_mlp/w2b": [
+    8,
+    32,
+    32
+  ],
+  "stack/layers/block/hadamard_mlp/w3a": [
+    8,
+    16,
+    16
+  ],
+  "stack/layers/block/hadamard_mlp/w3b": [
+    8,
+    32,
+    32
+  ],
+  "stack/layers/block/post_attn_norm/scale": [
+    8,
+    512
+  ],
+  "stack/layers/block/post_cross_norm/scale": [
+    8,
+    512
+  ],
+  "stack/layers/block/pre_hada_norm/scale": [
+    8,
+    512
+  ],
+  "stack/layers/block/self_attn/gate_proj/kernel": [
+    8,
+    512,
+    512
+  ],
+  "stack/layers/block/self_attn/k_norm/scale": [
+    8,
+    48
+  ],
+  "stack/layers/block/self_attn/k_proj/kernel": [
+    8,
+    512,
+    96
+  ],
+  "stack/layers/block/self_attn/k_taps": [
+    8,
+    3,
+    96
+  ],
+  "stack/layers/block/self_attn/out_proj/kernel": [
+    8,
+    512,
+    512
+  ],
+  "stack/layers/block/self_attn/q_norm/scale": [
+    8,
+    48
+  ],
+  "stack/layers/block/self_attn/q_proj/kernel": [
+    8,
+    512,
+    384
+  ],
+  "stack/layers/block/self_attn/q_taps": [
+    8,
+    3,
+    384
+  ],
+  "stack/layers/block/self_attn/v_proj/kernel": [
+    8,
+    512,
+    128
+  ],
+  "stack/layers/block/self_attn/v_taps": [
+    8,
+    3,
+    128
+  ],
+  "stack/mhc_a_post": [
+    8
+  ],
+  "stack/mhc_a_pre": [
+    8
+  ],
+  "stack/mhc_a_res": [
+    8
+  ],
+  "stack/mhc_b_post": [
+    8,
+    4
+  ],
+  "stack/mhc_b_pre": [
+    8,
+    4
+  ],
+  "stack/mhc_b_res": [
+    8,
+    4,
+    4
+  ],
+  "stack/mhc_phi_post": [
+    8,
+    2048,
+    4
+  ],
+  "stack/mhc_phi_pre": [
+    8,
+    2048,
+    4
+  ],
+  "stack/mhc_phi_res": [
+    8,
+    2048,
+    16
+  ]
+}

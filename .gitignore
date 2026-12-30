@@ -1,0 +1,29 @@
+# Build output
+/target/
+# Every tool package is its own workspace, so each has its own target directory.
+/tools/**/target/
+# Each example is a standalone consumer workspace with its own build directory.
+/examples/*/target/
+__pycache__/
+*.pyc
+node_modules/
+
+# Local working directories, artifacts, runs and recovery output. Never committed.
+/work/
+/artifacts/
+/runs/
+
+# Downloaded model weights and archives. Third-party, licence-restricted, and not
+# redistributable from this repository. Acquisition is documented, not committed.
+*.safetensors
+*.mpk
+*.cact
+# Frozen dataset identity manifests: small, hash-pinned user inputs.
+!/datasets/mirage-frozen-v1*.json
+/datasets/mirage/
+
+# Machine-local state
+AGENTLOG.md
+/.commandcode/
+/.omp-rq/
+*/.venv/

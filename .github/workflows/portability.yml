@@ -1,0 +1,338 @@
+name: portability
+
+# Product portability checks for Paramend.
+#
+# These files declare the reviewed gate commands only; no hosted run of the
+# candidate is asserted.
+#
+# NO STEP SWALLOWS AN EXIT STATUS: no shell-level exit masking and no error
+# suppression on a check. If a step cannot fail, it does not belong here.
+#
+# The asset-free ordinary profile uses the reviewed strict runner and expected-check
+# manifest under scripts/verify/. Strict external-asset profiles are separate
+# workflow_dispatch jobs in v0.1-gates.yml and are never part of the ordinary
+# asset-free run.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portability-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.97.1"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  RUST_TEST_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  # ===============================================================================================
+  # Linux x86-64 quality gate: build, format, lint, serial tests, docs
+  # ===============================================================================================
+  linux-x86_64-gates:
+    name: linux-x86_64 / gates (serial tests, fmt, clippy, rustdoc)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain to ${{ env.RUST_VERSION }}
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST_VERSION"
+          rustc --version
+          rustc --version | grep -q "^rustc $RUST_VERSION " \
+            || { echo "::error::toolchain pin failed: expected rustc $RUST_VERSION"; exit 1; }
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: ${{ runner.os }}-${{ runner.arch }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-rust-${{ env.RUST_VERSION }}-
+
+      - name: Fetch locked packages before offline checks
+        run: cargo fetch --locked
+
+      - name: FMT
+        run: cargo fmt --all -- --check
+
+      - name: CLIPPY
+        run: cargo clippy --locked --offline --all-targets -- -D warnings
+
+      - name: TEST (lib, serial)
+        run: cargo test --locked --offline --lib -- --test-threads=1
+
+      - name: TEST (integration targets, serial)
+        run: cargo test --locked --offline --tests -- --test-threads=1
+
+      - name: TEST (binary target, serial)
+        run: cargo test --locked --offline --bins -- --test-threads=1
+
+      - name: TEST (examples, serial)
+        run: cargo test --locked --offline --examples -- --test-threads=1
+
+      - name: TEST (doctests)
+        run: cargo test --locked --offline --doc -- --test-threads=1
+
+      - name: RUSTDOC (deny warnings)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --locked --offline --no-deps --lib
+
+  # ===============================================================================================
+  # Asset-free ordinary profile: explicit reviewed profile, offline and serial
+  # ===============================================================================================
+  asset-free-ordinary:
+    name: asset-free ordinary profile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PARAMEND_TEST_MODE: asset-free
+      PARAMEND_REQUIRE_PRETRAINED: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain to ${{ env.RUST_VERSION }}
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: asset-free-${{ runner.os }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Fetch locked packages before offline checks
+        run: cargo fetch --locked
+
+      - name: Asset preflight (asset-free ordinary profile)
+        run: |
+          set -euo pipefail
+          python3 scripts/verify/asset_preflight.py \
+            --mode asset-free \
+            --profile asset-free-ordinary \
+            --product-root "$GITHUB_WORKSPACE" \
+            --json-out "$RUNNER_TEMP/preflight-asset-free-ordinary.json"
+
+      - name: Asset-free ordinary selected checks
+        run: |
+          set -euo pipefail
+          cargo_bin="$(rustup which cargo)"
+          test -x "$cargo_bin"
+          candidate_identity="$(PYTHONDONTWRITEBYTECODE=1 python3 -c '
+          import pathlib, sys
+          root = pathlib.Path(sys.argv[1]).resolve()
+          sys.path.insert(0, str(root / "scripts" / "verify"))
+          import strict_runner
+          pins = strict_runner.Pins(root)
+          manifest, _ = strict_runner.load_manifest(root, pins)
+          print(strict_runner.compute_candidate_identity(root, manifest))
+          ' "$GITHUB_WORKSPACE")"
+          test -n "$candidate_identity"
+          python3 scripts/verify/strict_runner.py \
+            --profile asset-free-ordinary \
+            --mode asset-free \
+            --product-root "$GITHUB_WORKSPACE" \
+            --candidate-identity "$candidate_identity" \
+            --output-dir "$RUNNER_TEMP/asset-free-ordinary" \
+            --cargo "$cargo_bin" \
+            --timeout-seconds 7200
+
+      - name: Release-rule negative and positive controls
+        run: python3 scripts/test_release_rules.py
+
+  # ===============================================================================================
+  # Portable core: no default features, no study/sqlite, no GPU backend
+  # ===============================================================================================
+  portable-core:
+    name: portable core / feature and dependency invariants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain to ${{ env.RUST_VERSION }}
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: portable-${{ runner.os }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Fetch locked packages before offline checks
+        run: cargo fetch --locked
+
+      - name: cargo check --no-default-features --lib
+        run: cargo check --locked --offline --no-default-features --lib
+
+      - name: cargo check --no-default-features --features cpu --lib
+        run: cargo check --locked --offline --no-default-features --features cpu --lib
+
+      - name: Invariant - no GPU backend enters the default graph
+        run: |
+          set -euo pipefail
+          cargo tree --locked --offline -p paramend -e normal --prefix none \
+            | awk '{print $1}' | sort -u > "$RUNNER_TEMP/paramend-default-deps.txt"
+          echo "resolved normal dependencies: $(wc -l < "$RUNNER_TEMP/paramend-default-deps.txt")"
+          if grep -Eq '^(wgpu|cubecl|cubecl-core|cubecl-runtime|cubecl-wgpu|cubecl-cuda|cubecl-hip|burn-wgpu|burn-cuda|burn-rocm|burn-cpu|burn-cubecl)$' \
+              "$RUNNER_TEMP/paramend-default-deps.txt"; then
+            echo "::error::a GPU backend entered the default dependency graph"
+            exit 1
+          fi
+          echo "OK: no GPU backend in the default graph"
+
+      - name: Invariant - study-disabled graph has no sqlite or native -sys crate
+        run: |
+          set -euo pipefail
+          cargo tree --locked --offline -p paramend --no-default-features -e normal --prefix none \
+            | awk '{print $1}' | sort -u > "$RUNNER_TEMP/paramend-core-deps.txt"
+          echo "resolved core dependencies: $(wc -l < "$RUNNER_TEMP/paramend-core-deps.txt")"
+          if grep -Eq '^(rusqlite|libsqlite3-sys)$' "$RUNNER_TEMP/paramend-core-deps.txt"; then
+            echo "::error::sqlite crates entered the study-disabled graph"
+            exit 1
+          fi
+          if grep -Eq -- '-sys$' "$RUNNER_TEMP/paramend-core-deps.txt"; then
+            echo "::error::a native -sys crate entered the study-disabled graph"
+            grep -E -- '-sys$' "$RUNNER_TEMP/paramend-core-deps.txt"
+            exit 1
+          fi
+          echo "OK: no sqlite or -sys crate in the study-disabled graph"
+
+      - name: Invariant - the only -sys crate in the default graph is the known one
+        run: |
+          set -euo pipefail
+          if grep -E -- '-sys$' "$RUNNER_TEMP/paramend-default-deps.txt" > "$RUNNER_TEMP/paramend-sys.txt"; then
+            :
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then
+              exit "$status"
+            fi
+          fi
+          cat "$RUNNER_TEMP/paramend-sys.txt"
+          count=$(wc -l < "$RUNNER_TEMP/paramend-sys.txt" | tr -d ' ')
+          if [ "$count" -ne 1 ] || [ "$(cat "$RUNNER_TEMP/paramend-sys.txt")" != "libsqlite3-sys" ]; then
+            echo "::error::the native dependency set changed; only libsqlite3-sys is audited in the default graph"
+            exit 1
+          fi
+
+      - name: Tool and consumer workspace metadata
+        run: |
+          set -euo pipefail
+          for manifest in \
+            tools/onnx-export/Cargo.toml \
+            tools/external-consumer/Cargo.toml \
+            tools/pybind/Cargo.toml \
+            tools/dev-preview/wasm/Cargo.toml \
+            examples/consumer/Cargo.toml; do
+            cargo metadata --locked --offline --format-version 1 --no-deps \
+              --manifest-path "$manifest" > /dev/null
+          done
+
+  # ===============================================================================================
+  # Source-level portability ratchets
+  # ===============================================================================================
+  source-portability:
+    name: source portability ratchets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the audited WebAssembly clock guards
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          # Only the diagnostic clock may switch on the WebAssembly family.
+          grep -rE 'core::arch|std::arch|_mm_|_mm256_|_mm512_|is_x86_feature_detected|is_aarch64_feature_detected|cfg\(\s*(any\(|all\()?\s*target_(arch|os|family|env)|target_(arch|os|family)\s*=\s*"|#\[cfg\(target' crates/paramend/src --include='*.rs' \
+            | sort > "$RUNNER_TEMP/target-guards"
+          diff -u - "$RUNNER_TEMP/target-guards" <<'EXPECTED'
+          crates/paramend/src/clock.rs:#[cfg(not(target_family = "wasm"))]
+          crates/paramend/src/clock.rs:#[cfg(target_family = "wasm")]
+          crates/paramend/src/clock.rs:#[cfg(target_family = "wasm")]
+          EXPECTED
+
+      - name: No absolute host paths in library code
+        run: |
+          set -euo pipefail
+          if grep -rnE '"/ho''me/|"/tmp|"/usr/lib|LD_LIBRARY_PATH|C:\\\\Users' \
+               crates/paramend/src --include='*.rs'; then
+            echo "::error::absolute host path in library code"
+            exit 1
+          fi
+          echo "OK: no absolute host paths in crates/paramend/src"
+
+      - name: Directory sync uses a cfg-gated helper
+        run: |
+          set -euo pipefail
+          fail=0
+          if grep -rnE 'File::open\([^)]*(parent|dir|directory)[^)]*\)\??\.sync_all' \
+               crates/paramend/src --include='*.rs'; then
+            echo '::error::a directory is opened as a File and fsynced directly; route it through sync_directory()'
+            fail=1
+          fi
+          for f in data.rs hpo.rs resume.rs training_state.rs; do
+            if ! grep -q 'cfg(unix)' "crates/paramend/src/$f"; then
+              echo "::error::src/$f has no #[cfg(unix)] directory sync"
+              fail=1
+            fi
+            if ! grep -q 'cfg(not(unix))' "crates/paramend/src/$f"; then
+              echo "::error::src/$f has no #[cfg(not(unix))] branch"
+              fail=1
+            fi
+            if ! grep -B 40 'cfg(not(unix))' "crates/paramend/src/$f" | grep -qiE 'fsync|durab'; then
+              echo "::error::the #[cfg(not(unix))] no-op in src/$f is undocumented"
+              fail=1
+            fi
+          done
+          exit "$fail"
+
+      - name: Platform-specific reads are an audited list
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          # These three optional memory readings can return None off Linux.
+          grep -rE '"/proc/|"/sys/|"/dev/' crates/paramend/src --include='*.rs' \
+            | sort > "$RUNNER_TEMP/platform-reads"
+          diff -u - "$RUNNER_TEMP/platform-reads" <<'EXPECTED'
+          crates/paramend/src/main.rs:        fs::read_to_string("/proc/self/status")
+          crates/paramend/src/train.rs:    let peak_rss_kib = fs::read_to_string("/proc/self/status").ok().and_then(|s| {
+          crates/paramend/src/training.rs:    fs::read_to_string("/proc/self/status")
+          EXPECTED
+
+      - name: Product checks (terminology, links, safety, snapshots, rules)
+        run: |
+          set -euo pipefail
+          python3 scripts/check_terminology.py --root .
+          python3 scripts/check_candidate_links.py --root .
+          python3 scripts/check_source_snapshots.py --root .
+          python3 scripts/check_release_safety.py --root . --report "$RUNNER_TEMP/release-safety.json"
+          python3 scripts/test_release_rules.py

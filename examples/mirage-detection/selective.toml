@@ -1,0 +1,35 @@
+# Selective encoder training. Copy this file and set paths for your machine.
+#
+# Inspect the resolved groups before training:
+#   paramend adaptation /path/to/selective.toml
+#
+# Groups: body_last (117,248), attention_last (479,809), late (597,057),
+# attention (5,760,268 encoder parameters). See the training guide.
+task = "detection"
+strategy = "selective-encoder"
+# Encoder learning rate must be finite, positive and below the head learning rate.
+encoder_learning_rate = 0.00001
+backend = "cpu"
+checkpoint = "../../datasets/mirage/mirage.safetensors"
+checkpoint_sha256 = "6ba97c5c1bef661c9b0c80782135682b38b4312fb33e0b645c93c10604bb16cd"
+dataset_root = "../../datasets/my-data"
+manifest = "../../datasets/my-data/manifest.json"
+classes = ["cat", "dog"]
+train_split = "train"
+validation_split = "validation"
+output = "../../runs/my-selective-detector"
+canvas = 128
+batch_size = 1
+optimizer = "adamw"
+learning_rate = 0.001
+weight_decay = 0.0001
+max_steps = 3000
+eval_interval = 250
+seed = 11
+decoder = "valid-object"
+primary_metric = "class_aware_ap50"
+confidence = 0.05
+nms_iou = 0.5
+
+[adaptation]
+groups = ["attention_last"]

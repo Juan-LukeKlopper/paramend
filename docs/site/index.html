@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramend documentation</title>
+<meta name="description" content="Offline documentation for Paramend: how to train, evaluate, compress and deploy Mirage models from Rust, and how the architecture works.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-home"><div class="progress-track" aria-hidden="true"><span class="progress-value"></span></div><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/mark.svg" alt="" width="30" height="30"><span>Paramend</span><span class="brand-version">v0.1.0 docs</span></a><nav class="top-nav" aria-label="Primary"><a href="quickstart.html">Quickstart</a><a href="developer-journey.html">Developer journey</a><a href="reference/architecture.html">Architecture</a><a href="reference/status.html">Status and claims</a></nav></header><main id="main" class="home" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">A Rust toolkit for Mirage models.</h1>
+    <p class="lede">Paramend adapts, evaluates, compresses and deploys Cactus Compute's Mirage architecture on CPU — with explicit hashes, fail-closed checks and clearly labelled limits. These pages cover both the developer workflow and how the architecture works.</p>
+    <div class="hero-actions">
+      <a class="button" href="quickstart.html">Start the quickstart</a>
+      <a class="button button--ghost" href="reference/status.html">Read status and claims</a>
+    </div>
+    <ul class="hero-facts">
+      <li><strong>v0.1.0</strong> alpha</li>
+      <li><strong>Rust 1.97.1</strong> pinned toolchain</li>
+      <li><strong>Linux x86-64</strong> CPU FP32 verified path</li>
+    </ul>
+  </div>
+  
+<figure class="hero-figure" data-hero-figure>
+<div class="diagram-scroll" tabindex="0" role="group" aria-label="Scrollable workflow diagram">
+<svg class="diagram" viewBox="0 0 640 420" role="img" aria-labelledby="hero-diagram-title hero-diagram-desc">
+  <title id="hero-diagram-title">Paramend workflow map</title>
+  <desc id="hero-diagram-desc">A dataset and manifest feed a frozen Mirage encoder and an adaptation stage; the adapted model is exported as native dense weights, a two-graph ONNX package or an original-format compact archive, and every row is scored on the same validation split.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#5c766e"></path>
+    </marker>
+  </defs>
+
+  <!-- static connectors -->
+  <path class="diagram-line" d="M 182 62 H 228" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 408 62 H 454" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 546 100 V 140 H 94 V 178" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 546 140 H 320 V 178" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 546 140 V 178" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 94 258 V 296" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 320 258 V 296" marker-end="url(#arrow)"></path>
+  <path class="diagram-line" d="M 546 258 V 296" marker-end="url(#arrow)"></path>
+
+  <!-- animated signal paths -->
+  <path class="diagram-flow" d="M 182 62 H 232"></path>
+  <path class="diagram-flow" d="M 408 62 H 458"></path>
+  <path class="diagram-flow" d="M 546 100 V 140 H 94 V 182"></path>
+  <path class="diagram-flow" d="M 546 140 H 320 V 182"></path>
+  <path class="diagram-flow" d="M 546 140 V 182"></path>
+
+  <g class="diagram-node">
+    <rect class="diagram-box" x="6" y="24" width="176" height="76" rx="2"></rect>
+    <text class="diagram-label" x="22" y="52">Dataset</text>
+    <text class="diagram-sub" x="22" y="70">images + boxes</text>
+    <text class="diagram-sub" x="22" y="85">manifest SHA-256</text>
+  </g>
+  <g class="diagram-node">
+    <rect class="diagram-box" x="232" y="24" width="176" height="76" rx="2"></rect>
+    <text class="diagram-label" x="248" y="52">Frozen encoder</text>
+    <text class="diagram-sub" x="248" y="70">Mirage · 417 tensors</text>
+    <text class="diagram-sub" x="248" y="85">F32 · CPU</text>
+  </g>
+  <g class="diagram-node">
+    <rect class="diagram-box-accent" x="458" y="24" width="176" height="76" rx="2"></rect>
+    <text class="diagram-label" x="474" y="52">Adaptation</text>
+    <text class="diagram-sub" x="474" y="70">neck + head · 18</text>
+    <text class="diagram-sub" x="474" y="85">validation selected</text>
+  </g>
+  <g class="diagram-node">
+    <rect class="diagram-box" x="6" y="182" width="176" height="76" rx="2"></rect>
+    <text class="diagram-label" x="22" y="210">Native dense</text>
+    <text class="diagram-sub" x="22" y="228">composed checkpoint</text>
+    <text class="diagram-sub" x="22" y="243">F32 · CPU</text>
+  </g>
+  <g class="diagram-node">
+    <rect class="diagram-box" x="232" y="182" width="176" height="76" rx="2"></rect>
+    <text class="diagram-label" x="248" y="210">ONNX package</text>
+    <text class="diagram-sub" x="248" y="228">encoder.onnx</text>
+    <text class="diagram-sub" x="248" y="243">neck_head.onnx</text>
+  </g>
+  <g class="diagram-node">
+    <rect class="diagram-box" x="458" y="182" width="176" height="76" rx="2"></rect>
+    <text class="diagram-label" x="474" y="210">Compact archive</text>
+    <text class="diagram-sub" x="474" y="228">original .cact</text>
+    <text class="diagram-sub" x="474" y="243">origin + receipt</text>
+  </g>
+  <g class="diagram-node">
+    <rect class="diagram-box-accent" x="6" y="300" width="628" height="62" rx="2"></rect>
+    <text class="diagram-label" x="24" y="326">Shared validation evaluation · separate rows</text>
+    <text class="diagram-sub" x="24" y="344">same policy · separate rows · sealed test not used for selection</text>
+  </g>
+  <text class="diagram-sub" x="6" y="398">Each stage fails closed on an identity mismatch. Assets are acquired explicitly.</text>
+</svg>
+</div>
+<figcaption>One architecture, three deployment representations. Every comparison keeps the representation identity and declared evaluation policy separate.</figcaption>
+</figure>
+
+</section>
+
+<section class="section section--tint" aria-labelledby="paths-title">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 id="paths-title">Choose the question you are trying to answer.</h2>
+      <p>The documentation has two dimensions: how to use the toolkit end to end, and how Paramend and the Mirage implementation are put together. Start with the workflow, then read the mechanism and its limits before relying on a number.</p>
+    </div>
+    <div class="path-grid">
+      <div class="path-panel" data-reveal>
+        <h3>Use Paramend</h3>
+        <p>Practical paths from a clean build to changed weights you can actually run and evaluate — natively, through ONNX Runtime, or as an original-format compact archive.</p>
+        <ul class="path-list">
+          <li><a href="quickstart.html">Quickstart</a><span>Build the CLI, acquire the checkpoint, train, evaluate, export and verify.</span></li>
+          <li><a href="developer-journey.html">Developer journey</a><span>Rust adaptation and genuine external Python training through native, ONNX and compact evaluation.</span></li>
+          <li><a href="training.html">Training</a><span>Config, adaptation strategies, manifests, checkpointing, exact resume and evaluation.</span></li>
+          <li><a href="deployment.html">Deployment and ONNX</a><span>What an exported package contains, how verification works and what full-split ONNX evaluation covers.</span></li>
+          <li><a href="compact.html">Compact archive</a><span>Original-format execution, composed adaptation receipts and packed evaluation.</span></li>
+          <li><a href="python-interop.html">Python interop</a><span>Inspection bindings, checkpoint round trip and the bounded external training example.</span></li>
+        </ul>
+        <p class="small">Also in this track: <a href="ocr.html">OCR</a> · <a href="specialists.html">Specialists</a> · <a href="complete-perception.html">Complete perception</a> · <a href="limitations.html">Known limitations</a>.</p>
+      </div>
+      <div class="path-panel path-panel--dark" data-reveal data-reveal-delay="0.08">
+        <h3>How Paramend and Mirage work</h3>
+        <p>The architecture, the operator contracts and the public Rust surface — written so that a result can be traced back to a component, an input and a hash.</p>
+        <ul class="path-list">
+          <li><a href="reference/architecture.html">Mirage architecture</a><span>Component map, reference symbols, shapes and the boundary between reference behaviour and native support.</span></li>
+          <li><a href="reference/module-contract.html">Module contract</a><span>Walsh transforms, band mixing, HConvGLU, propagation rules and ownership boundaries.</span></li>
+          <li><a href="reference/api.html">Developer API</a><span>Public modules, feature flags, core workflows, invariants and typed errors.</span></li>
+          <li><a href="reference/dependencies.html">Dependencies</a><span>Pinned toolchain, optional features, audited crate graph and platform evidence.</span></li>
+          <li><a href="reference/status.html">Status and claims</a><span>What is Tested on, Experimental, Not tested or a Known issue — without rounding up.</span></li>
+          <li><a href="reference/provenance.html">Provenance and licences</a><span>Source families, retained notices, model terms and what is not redistributed.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="status-title">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 id="status-title">What the evidence supports right now.</h2>
+      <p>Every capability below is a claim with a boundary. Read the <a href="reference/status.html">full status table</a> for exact scope, hosts and measured outcomes before using these pages to plan work.</p>
+    </div>
+    <div class="ledger">
+      <div class="ledger-card" data-reveal>
+        <h3><span class="status status--tested">Tested on</span></h3>
+        <ul>
+          <li>Linux x86-64 CPU FP32, Rust 1.97.1</li>
+          <li>Rust adaptation lifecycle with the frozen encoder and exact resume</li>
+          <li>External Python training of the 18 neck/head tensors</li>
+          <li>ONNX FP32 export and independent ONNX Runtime CPU evaluation</li>
+          <li>Original-format compact export, reload, execution and evaluation</li>
+          <li>Native FP32 inference and deployment evaluation on declared splits</li>
+        </ul>
+        <a class="source-link" href="reference/status.html#tested-on">Tested-on details</a>
+      </div>
+      <div class="ledger-card" data-reveal data-reveal-delay="0.05">
+        <h3><span class="status status--experimental">Experimental</span></h3>
+        <ul>
+          <li>Selective encoder adaptation: mechanics verified, quality unsettled</li>
+          <li>F16 storage: bounded pass, loader-only, FP32 arithmetic, detection path only</li>
+          <li>WASI on the documented Wasmtime 38.0.4 host pattern; Node failed historically</li>
+          <li>Compact-source learning, CQ diagnostics and specialist mechanics</li>
+          <li>OCR and complete-perception pilots; specialist mechanics; bounded supervision experiments</li>
+        </ul>
+        <a class="source-link" href="reference/status.html#experimental">Experimental details</a>
+      </div>
+      <div class="ledger-card" data-reveal data-reveal-delay="0.1">
+        <h3><span class="status status--not-tested">Not tested</span></h3>
+        <ul>
+          <li>Windows runtime and cross-platform prebuilt binaries</li>
+          <li>Clean separate-host Linux reproduction</li>
+          <li>GPU training; whole-model ONNX; official Cactus runtime parity</li>
+          <li>Browser, mobile or Windows WASM; ARM64 runtime</li>
+          <li>Population quality, general retention or broad multi-task claims</li>
+        </ul>
+        <a class="source-link" href="reference/status.html#not-tested">Not-tested details</a>
+      </div>
+      <div class="ledger-card" data-reveal data-reveal-delay="0.15">
+        <h3><span class="status status--issue">Known issues</span></h3>
+        <ul>
+          <li>B580 full-encoder backward gate untrusted; five stem elementwise tensors fail</li>
+          <li>Large validation-to-test drop and checkpoint-selection variance</li>
+          <li>Batch size 1 on the reference path</li>
+          <li>Package digest varies with paths and timestamps; compare artifact hashes</li>
+          <li>OCR crop policy differs from the pinned Python pipeline; scene pilot F1 0.302 vs 0.606</li>
+        </ul>
+        <a class="source-link" href="reference/status.html#known-issues">Known-issues details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="example-title">
+  <div class="section-inner">
+    <div class="metric-layout">
+      <div data-reveal>
+        <h2 id="example-title" class="metric-heading">One measured example, kept separate by representation.</h2>
+        <p>The worked example adapts the neck/head on a fixed 32-record validation split. The measured validation metrics are observations on that subset, not a promise about a different cohort.</p>
+        <p>Continuous dense weights, the ONNX package and the packed compact archive are three different representations with their own rows and hashes. The packed candidate is rounded to its original stored precision, so its result is reported separately rather than folded into the continuous number.</p>
+        <p>See the <a href="developer-journey.html">developer journey</a> for the full chain, the <a href="reference/status.html#measured-example">status page</a> for the raw values and the <a href="limitations.html">known limitations</a> for the prior-exposure and split caveats.</p>
+      </div>
+      <div class="metric-table-card" data-reveal data-reveal-delay="0.08">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table: Fixed 32-record validation split, canvas 64, valid-object decode, confidence 0.0, NMS IoU 0.5. Read as observations on one small, previously exposed subset — not a population quality claim."><table><caption>Fixed 32-record validation split, canvas 64, valid-object decode, confidence 0.0, NMS IoU 0.5. Read as observations on one small, previously exposed subset — not a population quality claim.</caption><thead><tr><th scope="col">Model state</th><th scope="col">Representation</th><th scope="col">Proposal AP50</th><th scope="col">Mean image AP50</th></tr></thead><tbody><tr><th scope="row" ><strong>Original baseline</strong></th><td >Native dense FP32</td><td ><span class="num">0.1307</span><span class="bar-track" aria-hidden="true"><span class="bar-fill bar-fill--muted" style="width: 13.1%"></span></span></td><td ><span class="num">0.2995</span></td></tr><tr><th scope="row" ><strong>Original baseline</strong></th><td >ONNX FP32 · ORT CPU</td><td ><span class="num">0.1307</span><span class="bar-track" aria-hidden="true"><span class="bar-fill bar-fill--muted" style="width: 13.1%"></span></span></td><td ><span class="num">0.2995</span></td></tr><tr><th scope="row" ><strong>Rust adapted · 60 steps</strong></th><td >Native dense FP32</td><td ><span class="num">0.4472</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 44.7%"></span></span></td><td ><span class="num">0.5781</span></td></tr><tr><th scope="row" ><strong>External Python adapted</strong></th><td >Native dense FP32</td><td ><span class="num">0.4736</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 47.4%"></span></span></td><td ><span class="num">0.6250</span></td></tr><tr><th scope="row" ><strong>External Python adapted</strong></th><td >ONNX FP32 · ORT CPU</td><td ><span class="num">0.4736</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 47.4%"></span></span></td><td ><span class="num">0.6250</span></td></tr><tr><th scope="row" ><strong>Original compact</strong></th><td >Canonical .cact archive</td><td ><span class="num">0.1672</span><span class="bar-track" aria-hidden="true"><span class="bar-fill bar-fill--muted" style="width: 16.7%"></span></span></td><td ><span class="num">0.3359</span></td></tr><tr><th scope="row" ><strong>Adapted compact</strong></th><td >Candidate .cact + receipt</td><td ><span class="num">0.3985</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 39.9%"></span></span></td><td ><span class="num">0.5938</span></td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="path-title">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 id="path-title">The supported path, end to end.</h2>
+      <p>Four habits appear in every workflow: acquire assets explicitly, bind identity before compute, evaluate in a fresh process, and keep each deployed representation's result separate.</p>
+    </div>
+    <ol class="flow-cols">
+      <li data-reveal>
+        <strong>Acquire explicitly</strong>
+        <p>Fetch the pinned checkpoint or compact archive with <code>scripts/fetch_mirage.py</code>, verify SHA-256, and prepare local annotations with a manifest. Nothing is downloaded during training.</p>
+      </li>
+      <li data-reveal data-reveal-delay="0.05">
+        <strong>Adapt and select</strong>
+        <p>Validate the config and dataset, train frozen or selective groups, select on validation, and score the saved checkpoint in a fresh process before export.</p>
+      </li>
+      <li data-reveal data-reveal-delay="0.1">
+        <strong>Compose and export</strong>
+        <p>Compose trained tensors onto the frozen base, emit a two-graph ONNX package, or write an original-format compact candidate with a byte-level composition receipt.</p>
+      </li>
+      <li data-reveal data-reveal-delay="0.15">
+        <strong>Verify and deploy</strong>
+        <p>Run independent ONNX Runtime verification and full-split evaluation, packed <code>deployment_eval</code>, or WASI execution. Negative controls must fire or the check is not evidence.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="offline-title">
+  <div class="section-inner">
+    <div class="offline-strip" data-reveal>
+      <div>
+        <h2 id="offline-title">Offline by design.</h2>
+        <p>These pages are static HTML, CSS and a small local script. They make no network requests, load no webfonts and require no build step or server.</p>
+      </div>
+      <div>
+        <p>Content and navigation work with JavaScript disabled and with <code>prefers-reduced-motion</code>.</p>
+        <p><a href="manifest.json">Site manifest</a> · <a href="README.md">Site notes</a> · <a href="reference/provenance.html">Provenance</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><div class="footer-col"><p class="footer-brand"><a href="index.html">Paramend</a></p><p class="footer-blurb">A Rust-first toolkit for engineering compact multi-capability neural networks around the Mirage architecture. Model weights, datasets and third-party runtimes are acquired explicitly and never bundled.</p></div><div class="footer-col"><h2>Use Paramend</h2><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="developer-journey.html">Developer journey</a></li><li><a href="training.html">Training</a></li><li><a href="deployment.html">Deployment and ONNX</a></li><li><a href="compact.html">Compact archive</a></li><li><a href="ocr.html">OCR</a></li></ul></div><div class="footer-col"><h2>How it works</h2><ul><li><a href="reference/architecture.html">Mirage architecture</a></li><li><a href="reference/module-contract.html">Module contract</a></li><li><a href="reference/api.html">Developer API</a></li><li><a href="reference/dependencies.html">Dependencies</a></li><li><a href="reference/status.html">Status and claims</a></li></ul></div><div class="footer-col"><h2>Project</h2><ul><li><a href="reference/provenance.html">Provenance and licences</a></li><li><a href="limitations.html">Known limitations</a></li><li><a href="reference/faq.html">FAQ and troubleshooting</a></li><li><a href="agents/consumer.html">Consumer agent brief</a></li><li><a href="agents/contributor.html">Contributor agent brief</a></li></ul></div></div><div class="footer-base"><p>Original Paramend source is MIT-licensed. Mirage weights, datasets and images retain their own terms and are not redistributed here. <a href="../../LICENSE">Licence</a> · <a href="../../THIRD_PARTY_NOTICES.md">Third-party notices</a></p><p><a href="../../README.md">Product README</a></p></div></div></footer></body>
+</html>

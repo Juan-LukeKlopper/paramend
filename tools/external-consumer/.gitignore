@@ -1,0 +1,5 @@
+# This crate is its own workspace, so the repository root target rule does not reach
+# `tools/external-consumer/target/`. It is a build directory, so it is ignored here.
+# The workspace's `Cargo.lock` IS committed: this crate is a binary and an external-consumer
+# proof, so a reproducible resolution is part of the evidence it produces.
+/target/

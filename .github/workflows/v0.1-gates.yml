@@ -1,0 +1,284 @@
+name: v0.1 release gates
+
+# Release gates for the Paramend v0.1 source product.
+#
+# THE RULE
+#   A green job means exactly what its own comment says and nothing more. No hosted
+#   run is claimed to prove Windows, macOS, GPU or WASM support, and no hosted run of
+#   the candidate is asserted by these declared commands.
+#   NO STEP SWALLOWS AN EXIT STATUS: no error suppression, no shell-level exit
+#   masking, no unconditional-step override on a check. If a step cannot fail it
+#   does not belong here.
+#
+# External-asset strict profiles run only in the separate manual workflow_dispatch
+# job below, never in the ordinary asset-free jobs. The selected strict profiles are
+# strict-ctc-reader (12 checks), strict-mirage-operators (3 checks) and strict-numerical (15 checks),
+# matching the reviewed expected-check manifest. The manual job requires the path to
+# the verified external-assets inputs map.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      strict_inputs_path:
+        description: "Absolute path to the verified external-assets inputs JSON map (strict manual job only)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v0.1-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.97.1"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  RUST_TEST_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  # ===============================================================================================
+  # Clean build and the code-quality gates
+  # ===============================================================================================
+  build-and-gates:
+    name: linux-x86_64 / build, fmt, clippy, serial tests, docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt,clippy
+          rustup default "$RUST_VERSION"
+          rustc --version
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: gates-${{ runner.os }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Fetch locked packages before offline checks
+        run: cargo fetch --locked
+
+      - name: Build release binary
+        run: cargo build --locked --offline --release --bin paramend
+
+      - name: Formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --locked --offline --all-targets -- -D warnings
+
+      - name: Serial tests
+        run: |
+          set -euo pipefail
+          cargo test --locked --offline --lib -- --test-threads=1
+          cargo test --locked --offline --tests -- --test-threads=1
+          cargo test --locked --offline --bins -- --test-threads=1
+          cargo test --locked --offline --examples -- --test-threads=1
+          cargo test --locked --offline --doc -- --test-threads=1
+
+      - name: Rustdoc (deny warnings)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --locked --offline --no-deps --lib
+
+  # ===============================================================================================
+  # Advertised feature matrix: all six Decision C4 combinations (compile-only)
+  # ===============================================================================================
+  feature-matrix:
+    name: feature matrix / ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: default
+            flags: ""
+          - id: no-default
+            flags: "--no-default-features"
+          - id: cpu
+            flags: "--no-default-features --features cpu"
+          - id: study
+            flags: "--no-default-features --features study"
+          - id: gpu-wgpu
+            flags: "--no-default-features --features gpu-wgpu"
+          - id: all-features
+            flags: "--all-features"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: feature-${{ matrix.id }}-${{ runner.os }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('Cargo.lock') }}
+
+      - name: Fetch locked packages before offline checks
+        run: cargo fetch --locked
+
+      # Compile-only check of the advertised library feature combination.
+      # gpu-wgpu is compile-only: no GPU execution is claimed.
+      - name: cargo check --lib ${{ matrix.flags }}
+        run: cargo check --locked --offline --lib ${{ matrix.flags }} --target-dir "target/feature-${{ matrix.id }}"
+
+  # ===============================================================================================
+  # Documentation and release-content checks
+  # ===============================================================================================
+  docs-and-checks:
+    name: docs, boundary, release rules and deterministic candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Terminology and boundary gate
+        run: python3 scripts/check_terminology.py --root .
+
+      - name: Candidate links
+        run: python3 scripts/check_candidate_links.py --root .
+
+      - name: Source snapshot equality
+        run: python3 scripts/check_source_snapshots.py --root .
+
+      - name: Release-content safety
+        run: python3 scripts/check_release_safety.py --root . --report "$RUNNER_TEMP/release-safety.json"
+
+      - name: Release rules reject what they claim to
+        run: python3 scripts/test_release_rules.py
+
+      - name: Deterministic candidate built twice and verified on its own bytes
+        run: |
+          set -euo pipefail
+          out_a="$RUNNER_TEMP/paramend-v0.1.0-src.tar.gz"
+          out_b="$RUNNER_TEMP/second-a/paramend-v0.1.0-src.tar.gz"
+          python3 scripts/release_candidate.py --root . --output "$out_a" \
+            --manifest "$RUNNER_TEMP/paramend-v0.1.0-src.manifest.json"
+          python3 scripts/release_candidate.py --root . --output "$out_b" \
+            --manifest "$RUNNER_TEMP/second-a/paramend-v0.1.0-src.manifest.json"
+          cmp "$out_a" "$out_b"
+          mkdir -p "$RUNNER_TEMP/candidate-a"
+          tar -xzf "$out_a" -C "$RUNNER_TEMP/candidate-a"
+          python3 "$RUNNER_TEMP/candidate-a/scripts/check_terminology.py" --root "$RUNNER_TEMP/candidate-a"
+          python3 "$RUNNER_TEMP/candidate-a/scripts/check_candidate_links.py" --root "$RUNNER_TEMP/candidate-a"
+          python3 "$RUNNER_TEMP/candidate-a/scripts/check_source_snapshots.py" --root "$RUNNER_TEMP/candidate-a"
+          python3 "$RUNNER_TEMP/candidate-a/scripts/check_release_safety.py" --root "$RUNNER_TEMP/candidate-a"
+          python3 "$RUNNER_TEMP/candidate-a/scripts/test_release_rules.py"
+
+  # ===============================================================================================
+  # Metadata check for the six admitted Cargo workspaces
+  # ===============================================================================================
+  workspace-metadata:
+    name: six-workspace locked metadata
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: metadata-${{ runner.os }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Locked offline metadata for root, tools and consumer
+        run: |
+          set -euo pipefail
+          for manifest in \
+            Cargo.toml \
+            examples/consumer/Cargo.toml \
+            tools/external-consumer/Cargo.toml \
+            tools/onnx-export/Cargo.toml \
+            tools/pybind/Cargo.toml \
+            tools/dev-preview/wasm/Cargo.toml; do
+            echo "metadata: $manifest"
+            cargo fetch --locked --manifest-path "$manifest"
+            cargo metadata --locked --offline --format-version 1 --manifest-path "$manifest" > /dev/null
+          done
+
+  # ===============================================================================================
+  # Manual strict external-asset profiles (workflow_dispatch only)
+  # ===============================================================================================
+  strict-external-asset-profiles:
+    name: strict external-asset profiles (manual, separate)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the toolchain
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+
+      - name: Fetch locked packages before offline checks
+        run: cargo fetch --locked
+
+      - name: Strict external-asset preflight and selected profiles
+        env:
+          STRICT_INPUTS_PATH: ${{ inputs.strict_inputs_path }}
+        run: |
+          set -euo pipefail
+          strict_inputs="$STRICT_INPUTS_PATH"
+          : "${strict_inputs:?provide workflow_dispatch input strict_inputs_path with the verified inputs JSON map}"
+          cargo_bin="$(rustup which cargo)"
+          test -x "$cargo_bin"
+          candidate_identity="$(PYTHONDONTWRITEBYTECODE=1 python3 -c '
+          import pathlib, sys
+          root = pathlib.Path(sys.argv[1]).resolve()
+          sys.path.insert(0, str(root / "scripts" / "verify"))
+          import strict_runner
+          pins = strict_runner.Pins(root)
+          manifest, _ = strict_runner.load_manifest(root, pins)
+          print(strict_runner.compute_candidate_identity(root, manifest))
+          ' "$GITHUB_WORKSPACE")"
+          test -n "$candidate_identity"
+          python3 scripts/verify/asset_preflight.py \
+            --mode strict \
+            --profile strict-numerical \
+            --product-root "$GITHUB_WORKSPACE" \
+            --inputs "$strict_inputs" \
+            --json-out "$RUNNER_TEMP/preflight-strict-numerical.json"
+          for profile in strict-ctc-reader strict-mirage-operators strict-numerical; do
+            python3 scripts/verify/strict_runner.py \
+              --profile "$profile" \
+              --mode strict \
+              --product-root "$GITHUB_WORKSPACE" \
+              --inputs "$strict_inputs" \
+              --candidate-identity "$candidate_identity" \
+              --output-dir "$RUNNER_TEMP/strict-$profile" \
+              --cargo "$cargo_bin" \
+              --timeout-seconds 7200
+          done
