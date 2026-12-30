@@ -123,8 +123,12 @@ jobs:
             target
           key: asset-free-${{ runner.os }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Fetch locked packages before offline checks
-        run: cargo fetch --locked
+      - name: Fetch locked dependencies for all ordinary test targets
+        run: |
+          set -euo pipefail
+          for manifest in Cargo.toml tools/dev-preview/wasm/Cargo.toml tools/onnx-export/Cargo.toml; do
+            cargo fetch --locked --manifest-path "$manifest"
+          done
 
       - name: Asset preflight (asset-free ordinary profile)
         run: |
@@ -140,6 +144,9 @@ jobs:
           set -euo pipefail
           cargo_bin="$(rustup which cargo)"
           test -x "$cargo_bin"
+          export RUSTC="$(rustup which rustc)"
+          export RUSTDOC="$(rustup which rustdoc)"
+          test -x "$RUSTC" && test -x "$RUSTDOC"
           candidate_identity="$(PYTHONDONTWRITEBYTECODE=1 python3 -c '
           import pathlib, sys
           root = pathlib.Path(sys.argv[1]).resolve()
@@ -158,6 +165,18 @@ jobs:
             --output-dir "$RUNNER_TEMP/asset-free-ordinary" \
             --cargo "$cargo_bin" \
             --timeout-seconds 7200
+
+      - name: Show build errors when ordinary verification fails
+        if: failure()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/asset-free-ordinary/logs"
+          for log in build_*.err bin_*.err; do
+            if [[ -s "$log" ]] && grep -qE 'error:|failed' "$log"; then
+              tail -60 "$log"
+              awk '/"level":"error"/{print substr($0,1,1600)}' "${log%.err}.out"
+            fi
+          done
 
       - name: Release-rule negative and positive controls
         run: python3 scripts/test_release_rules.py
