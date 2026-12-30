@@ -12,21 +12,32 @@ model card and weights remain Cactus Compute's work.
 
 **Initial distribution is source only.** Build the CLI locally. Obtain model files and datasets separately.
 
-**Status: alpha.** The supported paths are CPU FP32 on Linux x86-64. This includes
-loading the original Mirage checkpoint or compact archive, validating datasets,
-training supported adaptations, evaluating checkpoints, exporting ONNX and
-native/compact artifacts, running native inference, full-split ONNX evaluation, a
-bounded external Python neck/head training example, optional F16-stored native
-detection checkpoints, and bounded supervision workflows. Semantic learning, GPU
-training and broad multi-platform support remain research areas. Read
-[known limitations](docs/reference/LIMITATIONS.md) before relying on any result.
+**Status: alpha.** Paramend runs CPU FP32 workloads on x86-64 Linux and
+Apple Silicon macOS. Native source builds passed all 12 end-to-end workflows
+on each of the following systems at [commit `151f9eb`](https://github.com/Juan-LukeKlopper/paramend/commit/151f9eb5466cffa3ea08c080999620fe1198f9e9).
+
+| Tested system | Architecture |
+|---|---|
+| Fedora Linux 44 | x86-64 |
+| Pop!_OS 22.04 LTS | x86-64 |
+| NixOS 23.11 | x86-64 |
+| macOS 26.5.1 | arm64 (Apple M5) |
+
+The workflows cover loading Mirage, validating datasets, training and resuming
+adaptations, running native inference, exporting and evaluating ONNX models,
+and reloading compact artifacts. They include a Python example that trains
+the neck and detection head.
+
+Paramend also offers F16 storage for native detection checkpoints and bounded
+supervision workflows. Semantic learning and GPU training remain research
+areas. See the [known limitations](docs/reference/LIMITATIONS.md) for details.
 
 ## Prerequisites
 
 | Requirement | Purpose |
 |---|---|
 | Rust 1.97.1 | Pinned by `rust-toolchain.toml` |
-| Linux x86-64 | The verified CPU runtime platform |
+| x86-64 Linux or Apple Silicon macOS | Build the CLI locally for your system |
 | The original Mirage checkpoint or compact archive | Third-party assets, fetched explicitly and never redistributed here |
 | Your images and annotations | Local data; nothing is downloaded for you |
 
