@@ -1,0 +1,356 @@
+name: Set up the Paramend roadmap
+on:
+  push:
+    branches: [planning/alpha-targets-627e85fc]
+    paths: [.github/workflows/plan-once.yml]
+permissions:
+  issues: write
+concurrency: paramend-alpha-planning
+jobs:
+  plan:
+    if: github.repository == 'Juan-LukeKlopper/paramend' && github.actor == 'Juan-LukeKlopper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Create missing milestones and issues
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          groups = [
+            {
+              "name": "v0.1.0",
+              "title": "Source alpha",
+              "goal": "Verify the native CPU workflows, automated checks and source archive. Distribute source only.",
+              "items": [
+                {
+                  "code": "R1",
+                  "title": "Verify the source-only v0.1.0 alpha release",
+                  "steps": [
+                    "Check both push workflows on the tagged revision, including all ordinary tests.",
+                    "Verify private numerical controls and compare two source builds byte for byte.",
+                    "Verify the public tag, prerelease, inventory and checksums. Exclude weights, datasets, binaries and registry uploads."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v0.2.0",
+              "title": "Reproducible experiments",
+              "goal": "Make it possible to explain, repeat and compare adaptations from their recorded inputs.",
+              "items": [
+                {
+                  "code": "A1",
+                  "title": "Reject ambiguous experiment comparisons",
+                  "steps": [
+                    "Bind each comparison to its dataset, base checkpoint, configuration and source revision.",
+                    "Reject duplicate run names, missing identifiers and substituted files. Include a valid example."
+                  ]
+                },
+                {
+                  "code": "A2",
+                  "title": "Replay an adaptation from a clean directory",
+                  "steps": [
+                    "Document a complete CPU run from explicit external inputs through validation and export.",
+                    "Verify uninterrupted and resumed runs agree. Report any non-deterministic fields separately."
+                  ]
+                },
+                {
+                  "code": "A3",
+                  "title": "Report which training examples a run used",
+                  "steps": [
+                    "Count unique records, repeats and unseen records by split without exposing input paths.",
+                    "Test repeated sampling and grouped records. Show why equal step counts can give different coverage."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v0.3.0",
+              "title": "Training performance",
+              "goal": "Measure end-to-end cost and establish where alternative backends agree with the CPU reference.",
+              "items": [
+                {
+                  "code": "B1",
+                  "title": "Measure and reduce repeated encoder work",
+                  "steps": [
+                    "Profile feature preparation, cache misses, forward and backward work separately on a fixed workload.",
+                    "Compare cold and warm runs and peak memory. Require unchanged outputs and recovery before adopting a speedup."
+                  ]
+                },
+                {
+                  "code": "B2",
+                  "title": "Diagnose the B580 full-encoder gradient discrepancy",
+                  "steps": [
+                    "Capture the first failing layer and its incoming gradients against the CPU reference.",
+                    "Replay local arithmetic independently with fixed inputs. Preserve existing tolerances and negative controls. Document remaining mismatches before any GPU support claim."
+                  ]
+                },
+                {
+                  "code": "B3",
+                  "title": "Compare training backends on identical inputs",
+                  "steps": [
+                    "Freeze the model, data order, optimizer and stopping rule. Check forward outputs and gradients first.",
+                    "Measure time and memory on the same host. Separate compilation, warmup and execution, including unsupported operations."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v0.4.0",
+              "title": "Compact deployment",
+              "goal": "Measure what changes when the same model runs in a browser or a compact representation.",
+              "items": [
+                {
+                  "code": "C1",
+                  "title": "Compare browser and native compact inference",
+                  "steps": [
+                    "Build a repeatable WebAssembly example with named browsers, inputs and memory limits.",
+                    "Compare boxes, scores and masks to native inference. Test corrupt inputs and record any unsupported browser settings."
+                  ]
+                },
+                {
+                  "code": "C2",
+                  "title": "Measure the accuracy cost of compact storage",
+                  "steps": [
+                    "Compare original and adapted checkpoints in dense, rounded, decoded and packed form on the same examples.",
+                    "Report storage, peak memory and task metrics separately. Include a check that isolates arithmetic error from quantization loss."
+                  ]
+                },
+                {
+                  "code": "C3",
+                  "title": "Evaluate learning from compact weights",
+                  "steps": [
+                    "Define which compact records may change and verify an unchanged export before training.",
+                    "Compare a bounded adaptation with a dense control. Reload and score the actual exported archive and check all untouched records."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v0.5.0",
+              "title": "Learning and retention",
+              "goal": "Measure gains and regressions on independent evaluation sets before extending the trainer.",
+              "items": [
+                {
+                  "code": "D2",
+                  "title": "Measure retention when combining specialists",
+                  "steps": [
+                    "Evaluate each specialist separately and in combination on held-out examples with explicit annotation scope.",
+                    "Report gains and regressions per task. Include masks, localization and appropriate blank-image controls."
+                  ]
+                },
+                {
+                  "code": "D3",
+                  "title": "Separate data coverage from repeated sampling",
+                  "steps": [
+                    "Use fresh grouped evaluation data and track unique examples independently of update count.",
+                    "Compare multiple seeds at fixed budgets. Publish uncertainty and preserve inconclusive outcomes."
+                  ]
+                },
+                {
+                  "code": "D4",
+                  "title": "Test improvements to an existing Mirage capability",
+                  "steps": [
+                    "Choose one objective change and freeze its baseline, selection rule and compute budget.",
+                    "Repeat across seeds. Check the deployed endpoint and retained capabilities before recommending a default."
+                  ]
+                },
+                {
+                  "code": "D5",
+                  "title": "Measure forgetting and transfer across tasks",
+                  "steps": [
+                    "Compare training orders with matched single-task controls and disjoint evaluation groups.",
+                    "Report each task before and after adaptation. Separate changes to shared and task-specific parameters."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v0.6.0",
+              "title": "Grounded semantic responses",
+              "goal": "Determine when image evidence changes a deployed answer and when abstention is appropriate.",
+              "items": [
+                {
+                  "code": "D1",
+                  "title": "Explain abstention in the deployed decoder",
+                  "steps": [
+                    "Separate decoder implementation and precision from visual features and geometry.",
+                    "Measure correctness and abstention separately on paired images, blank images and reversed choices. Require independent labels."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v0.7.0",
+              "title": "Selective capacity",
+              "goal": "Determine whether a small expansion helps enough to justify a distinct model variant.",
+              "items": [
+                {
+                  "code": "D6",
+                  "title": "Evaluate selective expansion against a matched baseline",
+                  "steps": [
+                    "Define variant identity and export constraints first. Preserve the original Mirage tensor and archive contracts.",
+                    "Compare equal compute budgets, retention and inference costs. Require export and reload evidence before recommending integration."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "v1.0.0",
+              "title": "Stable interfaces",
+              "goal": "Document supported contracts, compatibility and reproducibility using evidence from tagged builds.",
+              "items": [
+                {
+                  "code": "S1",
+                  "title": "Define compatibility and migration guarantees",
+                  "steps": [
+                    "Classify Rust APIs, CLI flags, configuration fields and checkpoint formats by stability.",
+                    "Exercise previous inputs in a separate consumer. Document migrations, breaking changes and the deprecation policy."
+                  ]
+                },
+                {
+                  "code": "S2",
+                  "title": "Verify installation and recovery on supported hosts",
+                  "steps": [
+                    "Build a support matrix by operating system, architecture, installation method and workload.",
+                    "Reproduce the documented quickstart and recovery from a clean install for each supported row. Record expected failures and explicit exclusions."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Optional",
+              "title": "Independent investigations",
+              "goal": "Pick these up separately when suitable hardware, data rights and maintainers are available. No release depends on the whole list.",
+              "items": [
+                {
+                  "code": "E1",
+                  "title": "Write a reproducible technical note on a corrected experiment",
+                  "steps": [
+                    "Select an example with shareable inputs and describe the original error, correction and control.",
+                    "Check every reported number against a reproducible command. Review redistribution rights before publishing."
+                  ]
+                },
+                {
+                  "code": "F1",
+                  "title": "Demonstrate screenshot and form understanding end to end",
+                  "steps": [
+                    "Use shareable examples with independent labels for text, boxes and field associations.",
+                    "Score OCR, localization, field values and blank-image abstention separately. Report overall pass criteria and failure cases."
+                  ]
+                },
+                {
+                  "code": "O1",
+                  "title": "Evaluate native Windows support",
+                  "steps": [
+                    "Build the CLI and exporter on Windows from the locked source.",
+                    "Test path handling, checkpoint validation, recovery and inference before adding a support claim."
+                  ]
+                },
+                {
+                  "code": "O2",
+                  "title": "Test browser inference on mobile and WebGPU",
+                  "steps": [
+                    "Select devices and browsers and record the execution backend and memory ceiling.",
+                    "Compare with the CPU reference, test fallback and distinguish display performance from model runtime."
+                  ]
+                },
+                {
+                  "code": "O3",
+                  "title": "Assess portable prebuilt binaries",
+                  "steps": [
+                    "Identify loader and library requirements for Linux distributions and signing requirements for macOS.",
+                    "Test extracted binaries on clean hosts and verify checksums, notices and failure messages before considering distribution."
+                  ]
+                },
+                {
+                  "code": "O4",
+                  "title": "Prepare a registry packaging review",
+                  "steps": [
+                    "Review crate and Python package metadata, licence files, dependency resolution and included files.",
+                    "Install local packages into empty environments and exercise the documented API. Require separate approval for registry uploads."
+                  ]
+                },
+                {
+                  "code": "O5",
+                  "title": "Design a Python training and data interface",
+                  "steps": [
+                    "Specify the smallest dataset, optimizer and training controls that can reuse the Rust engine.",
+                    "Demonstrate a complete Python-driven step, error handling and checkpoint recovery without a second trainer."
+                  ]
+                },
+                {
+                  "code": "O6",
+                  "title": "Evaluate Python tensor exchange and PyTorch conversion",
+                  "steps": [
+                    "Specify supported tensor layouts, dtypes, ownership and model mappings.",
+                    "Round-trip a known model, compare outputs and reject incompatible shapes or unsupported operations explicitly."
+                  ]
+                },
+                {
+                  "code": "O7",
+                  "title": "Investigate broader ONNX export coverage",
+                  "steps": [
+                    "Identify gaps beyond the two-graph detector for text, OCR and segmentation.",
+                    "Compare each proposed graph against native outputs on declared inputs and identify remaining host-side processing."
+                  ]
+                },
+                {
+                  "code": "O8",
+                  "title": "Measure half-precision computation",
+                  "steps": [
+                    "Separate FP16 storage from FP16 arithmetic and document accumulation precision.",
+                    "Compare numerical drift, task quality, memory and latency against FP32 on named hardware."
+                  ]
+                },
+                {
+                  "code": "O9",
+                  "title": "Compare against the official Cactus runtime",
+                  "steps": [
+                    "Pin a compatible runtime revision and verify identical upstream asset hashes and preprocessing.",
+                    "Report stage-level agreement and task outputs separately from packed and decoded Rust comparisons."
+                  ]
+                },
+                {
+                  "code": "O10",
+                  "title": "Review unmaintained transitive dependencies",
+                  "steps": [
+                    "Trace bincode and paste to their direct dependencies. Check current advisories and maintenance options.",
+                    "Document replacement or retention decisions and rerun lockfile audits, consumer builds and numerical checks for any changes."
+                  ]
+                },
+                {
+                  "code": "O11",
+                  "title": "Check documentation accessibility manually",
+                  "steps": [
+                    "Inspect contrast, clipping, keyboard navigation and focus at desktop and mobile widths.",
+                    "Recheck previously inconclusive elements with zoom and assistive technology. Record examples and retest fixes."
+                  ]
+                }
+              ]
+            }
+          ]
+          import json, subprocess, time
+          base = 'repos/Juan-LukeKlopper/paramend/'
+          def api(path, data=None):
+              cmd = ['gh', 'api', base + path]
+              if data is not None:
+                  cmd += ['--method', 'POST', '--input', '-']
+                  time.sleep(2)
+              return json.loads(subprocess.check_output(cmd, input=json.dumps(data).encode() if data else None))
+
+          milestones = {m['title']: m for m in api('milestones?state=all&per_page=100')}
+          issues = {i['title']: i for i in api('issues?state=all&per_page=100') if 'pull_request' not in i}
+          for group in groups:
+              name = group['name']
+              milestone = milestones.get(name) or api('milestones',dict(title=name,description=group['title'] + '. ' + group['goal']))
+              print('MILESTONE', name, milestone['number'],flush=True)
+              for task in group['items']:
+                  title = task['title']
+                  body = '**' + task['code'] + ' · ' + group['title'] + '**\n\n' + group['goal'] + '\n\n## Scope and completion checks\n\n'
+                  body += '\n'.join('- [ ] ' + step for step in task['steps'])
+                  body += '\n\nRecord the revision, conditions and results. Keep external data and private logs out of the issue.'
+                  issue = issues.get(title) or api('issues',dict(title=title,body=body,milestone=milestone['number']))
+                  assert issue['milestone']['number']==milestone['number']
+                  print('ISSUE',task['code'],issue['number'],flush=True)
