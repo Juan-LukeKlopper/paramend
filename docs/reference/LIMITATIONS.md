@@ -74,9 +74,9 @@ stable sigmoid preserves derivative tails.
 
 ## Deployment
 
-**One verified host platform.** Linux x86-64 CPU. Detection and OCR have independent
+**Native CPU builds.** Linux x86-64 and macOS arm64. Detection and OCR have independent
 FP32 ONNX execution. Complete semantic perception is native FP32 on a512 canvas.
-Windows and macOS have compile evidence only; ARM64 is unverified. A green cross-compile is not
+Windows and Linux arm64 remain unverified. A green cross-compile is not
 evidence that the code runs.
 
 **OCR crop policy differs from the pinned Pipeline.** Native FP32 and compact
@@ -196,7 +196,7 @@ misses, false detections or the32-proposal representation limits.
 Rust/Pillow JPEG pixels still differ. Use identical decoded RGB for component
 parity. Ordinary JPEG remains accepted with decoder-specific results. Individual
 source-image attribution and screenshot redistribution rights remain unresolved.
-The source alpha remains unpublished. Windows/macOS/ARM performance, external
+Windows/macOS/ARM performance, external
 adoption, customer demand and power consumption remain unmeasured.
 
 ## Complete perception limits

@@ -141,7 +141,9 @@ and the crate Rustdoc cover the library surface.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test and contribution conventions.
+See the [roadmap](ROADMAP.md) for release targets, optional investigations and links to each issue.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for build, test and contribution conventions.
 
 ## Licence
 

@@ -8,7 +8,7 @@ Every command below is one you can paste; the placeholders are the only things t
 | Requirement | Why |
 |---|---|
 | Rust 1.97.1 | Pinned by `rust-toolchain.toml`; checks are run with it |
-| Linux x86-64 | The only runtime configuration that is verified |
+| x86-64 Linux and Apple Silicon macOS | Native CPU builds at `151f9eb` |
 | ~2 GB RAM and ~3 GB disk | Build output, plus a 216 MB checkpoint |
 | The Mirage checkpoint | Apache-2.0, fetched explicitly, never redistributed here |
 | Your images and annotations | PNG or JPEG; nothing is downloaded for you |

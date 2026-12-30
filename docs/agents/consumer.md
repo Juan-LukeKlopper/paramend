@@ -13,7 +13,7 @@ paths here match this checkout. Deeper explanations live in the linked guides.
 - [Known limitations](../reference/LIMITATIONS.md) — read before claiming support or quality
 - [Contributor guide](contributor.md) — if you will change Paramend rather than use it
 
-**Status:** alpha. The verified runtime is CPU FP32 on Linux x86-64. Model weights,
+**Status:** alpha. The verified runtime is CPU FP32 on x86-64 Linux and Apple Silicon macOS. Model weights,
 datasets and images are external third-party or user assets and are never bundled in
 this tree. Training and evaluation do not touch the network after assets are acquired.
 
@@ -46,7 +46,7 @@ together. `paramend export` needs the exporter named by `--export-binary` or
 | Requirement | Notes |
 |---|---|
 | Rust 1.97.1 | Pinned by `rust-toolchain.toml`; edition 2024 |
-| Linux x86-64, CPU | The verified runtime and build platform |
+| x86-64 Linux and Apple Silicon macOS | Native CPU build |
 | C toolchain | Needed by the default `study` feature (bundled SQLite); omit with `--no-default-features` for the model layer |
 | Python 3 | For ONNX verification/evaluation scripts and the external Python example |
 | Python packages | `numpy`, `onnx`, `onnxruntime` for exported packages; add `safetensors`, `torch` for external training |
@@ -359,7 +359,7 @@ python3 tools/pybind/examples/external_training/train.py \
 
 | Scope | State in this checkout |
 |---|---|
-| Platform/runtime | CPU FP32 Linux x86-64 verified; batch size 1; other platforms are compile-checked, not runtime-verified |
+| Platform/runtime | CPU FP32 on x86-64 Linux and Apple Silicon macOS, batch size 1 |
 | Rust lifecycle | Frozen-encoder adaptation supported; selective groups supported/experimental with no measured quality gain; exact stop/resume verified for tested configurations |
 | External Python | Bounded neck/head-only PyTorch example with reused frozen encoder; external receipt, not a Rust `TrainingState`; no Python training API |
 | Native inference/eval | Single-image `paramend infer` and `deployment_eval` dense/compact over declared splits |

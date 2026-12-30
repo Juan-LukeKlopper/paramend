@@ -1,7 +1,7 @@
 # Developer journey: from dataset to deployed model
 
 This guide connects the supported developer workflow for a class-agnostic
-localization example on CPU FP32 Linux x86-64. It covers data preparation, a Rust
+localization example on CPU FP32 for x86-64 Linux and Apple Silicon macOS. It covers data preparation, a Rust
 adaptation lifecycle, genuine external Python training of the neck/head, and
 evaluation and deployment through native, ONNX and original-format compact
 representations. Every stage uses explicit paths and fails closed on identity
@@ -12,7 +12,7 @@ mismatches. Model weights and datasets are acquired explicitly, never automatica
 | Requirement | Notes |
 |---|---|
 | Rust 1.97.1 | Pinned by `rust-toolchain.toml` |
-| Linux x86-64, CPU FP32 | The verified runtime; batch size 1 |
+| x86-64 Linux and Apple Silicon macOS | CPU FP32, batch size 1 |
 | Original Mirage checkpoint or compact archive | Third-party assets; acquired explicitly and hash-checked |
 | Python 3 | Needed for the ONNX verifier/evaluator and the external Python example |
 | `numpy`, `onnx`, `onnxruntime`, `safetensors`, `torch` | For ONNX checks and the external training example; CPU only |

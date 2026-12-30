@@ -7,10 +7,18 @@ named configuration and inputs.
 ## Toolchain and checks
 
 The repository pins Rust 1.97.1 in `rust-toolchain.toml`. The verified runtime
-platform is Linux x86-64 CPU.
+paths use CPU FP32 on x86-64 Linux and Apple Silicon macOS.
+See [tested systems](docs/release/TESTED_ON.md) for revision details.
 
-On a new machine, run `cargo fetch --locked` at the root before the
-offline checks. This step needs registry access or a populated local
+For the ordinary profile, fetch each workspace before the offline checks.
+
+```bash
+for manifest in Cargo.toml tools/dev-preview/wasm/Cargo.toml tools/onnx-export/Cargo.toml; do
+  cargo fetch --locked --manifest-path "$manifest"
+done
+```
+
+This step needs registry access or a populated local
 mirror. It uses the committed lockfile. For a separate workspace, add
 `--manifest-path` and the path to its Cargo.toml. Keep these locks intact.
 A fresh resolution can fail on withdrawn versions. See the

@@ -1,8 +1,6 @@
-# Known issues and limitations — Paramend v0.1.0 candidate
+# Known issues and limitations — Paramend v0.1.0 source alpha
 
-Status: local release candidate, not published. This file lists the known limits
-that must travel with the v0.1.0 candidate. The longer engineering record is
-[LIMITATIONS.md](../reference/LIMITATIONS.md).
+This source alpha has the following limits. See [LIMITATIONS.md](../reference/LIMITATIONS.md) for details.
 
 ## Platform and runtime scope
 
@@ -11,11 +9,15 @@ that must travel with the v0.1.0 candidate. The longer engineering record is
   kernel. These results include the crate consumer follow-up. The previous
   exporter printed a digest of compact JSON. Use the file hash in `hashes.json`
   for those exports. The corrected exporter hashes the emitted file.
-- **Physical hosts.** Native source workflows passed on Pop!_OS 22.04, NixOS 23.11 and
-macOS 26.5.1 (Apple M5) at `9bb9742` with pinned compression environments.
+
+**Physical hosts.** At `151f9eb`, native source builds passed 12 CPU workflows per host on Fedora
+Linux 44, Pop!_OS 22.04 LTS and NixOS 23.11 (x86-64), and macOS 26.5.1
+(Apple M5, arm64). Each run included 174 checks and 27 negative controls.
+These results cover that source revision with an offline dependency mirror
+and external assets. They do not certify later revisions or prebuilt binaries.
 The old Linux executable failed on Pop!_OS (glibc) and NixOS (loader).
 Build locally from source. Check the receipt for your exact revision. Windows is deferred.
-  Consult the exact artifact packet for reruns on the corrected source.
+
 - **No GPU support claim.** The optional `gpu-wgpu` feature compiles and exposes
   an API, but the full-encoder backward discrepancy remains unresolved and GPU
   training is not claimed. The bounded dense-head GPU route measured slower than

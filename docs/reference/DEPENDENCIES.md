@@ -60,7 +60,8 @@ Use `pin-project-lite` 0.2.19 in offline mirrors. A mirror with only withdrawn
 |---|---|---|---|
 | Linux x86-64 | Verified | Verified | Local clean-consumer check |
 | Linux aarch64 | `cargo check` in CI | Not executed | Type-check only |
-| macOS arm64 / x86-64 | `cargo check` in CI | Not executed | Type-check only |
+| macOS arm64 | Verified | Verified | Apple M5 at `151f9eb` |
+| macOS x86-64 | Unverified here | Not executed | No runtime claim |
 | Windows x86-64 (MSVC / GNU) | `cargo check` in CI | Not executed | Type-check only |
 | WASI / browser | Bounded | Wasmtime 38.0.4 full-scope compact-archive PASS (original + adapted, 10/10 negative controls) on Linux x86-64; prior Node 22.23.1 WASI SIGSEGV failure preserved | Single runtime/host/input/options; no browser, mobile, Windows, ARM64 or ONNX claim |
 

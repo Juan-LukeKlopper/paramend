@@ -1,13 +1,16 @@
-# Tested on, experimental and not tested — Paramend v0.1.0 candidate
+# Tested on, experimental and not tested — Paramend v0.1.0 source alpha
 
-This is a private release candidate. The table records historical results.
+The tables record historical results. The native source runs below used Rust 1.97.1.
 C3 rows refer to commit `4ef4aa3d` and candidate `8e6e83cf`. The package
 manifest and the host matrix dated 24 December 2026 bind those results.
 Use the external verification packet for the exact revision you receive.
 A pass on an earlier revision does not certify a later artifact.
 
-Native source workflows passed on Pop!_OS 22.04, NixOS 23.11 and
-macOS 26.5.1 (Apple M5) at `9bb9742` with pinned compression environments.
+At `151f9eb`, native source builds passed 12 CPU workflows per host on Fedora
+Linux 44, Pop!_OS 22.04 LTS and NixOS 23.11 (x86-64), and macOS 26.5.1
+(Apple M5, arm64). Each run included 174 checks and 27 negative controls.
+These results cover that source revision with an offline dependency mirror
+and external assets. They do not certify later revisions or prebuilt binaries.
 The old Linux executable failed on Pop!_OS (glibc) and NixOS (loader).
 Build locally from source. Check the receipt for your exact revision.
 
@@ -50,8 +53,7 @@ Build locally from source. Check the receipt for your exact revision.
 | Official Cactus runtime equivalence | **Not tested** | Independent ONNX Runtime and native paths are reported separately; no official-runtime parity claim |
 | Whole-model ONNX or OCR/text/segmentation ONNX full-split evaluation | **Not tested** | ONNX evaluator is bounded to declared `train`/`validation` class-agnostic localization PNG splits and refuses `test` |
 | Browser/mobile/Windows/ARM64 WASM | **Not tested** | Only the named Wasmtime Linux x86-64 compact configuration is recorded |
-| Source/crate build and runtime on non-primary hosts | **Not tested** | The container shared the Fedora kernel |
-| Publication, remote creation/push, tags, registry upload | **Not performed** | Withheld pending separate owner approval |
+| Prebuilt cross-platform releases | **Excluded** | The alpha distributes source only |
 
 ## How to read this table
 

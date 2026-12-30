@@ -1,10 +1,7 @@
-# Reproducing the Paramend v0.1.0 candidate artifacts
+# Reproducing the Paramend v0.1.0 artifacts
 
-Status: local release candidate, not published. This file gives the commands for
-rebuilding and checking the source archive, Rust package, prebuilt Linux x86-64
-tool bundle and documentation outputs. Use absolute paths for all inputs and
-outputs. Commands that create outputs refuse existing paths; keep old outputs
-rather than overwriting them.
+The alpha distributes source only. The package and Linux bundle instructions
+describe engineering checks. Use fresh output directories for each run.
 
 ## 1. Environment
 
@@ -159,8 +156,11 @@ directories, repeat actual optimisation rather than replaying supplied trained
 weights, and record host/tool versions, commands, exits and artifact hashes.
 
 C3 commit `4ef4aa3d` passed both the Fedora and container workflows.
-Native source workflows passed on Pop!_OS 22.04, NixOS 23.11 and
-macOS 26.5.1 (Apple M5) at `9bb9742` with pinned compression environments.
+At `151f9eb`, native source builds passed 12 CPU workflows per host on Fedora
+Linux 44, Pop!_OS 22.04 LTS and NixOS 23.11 (x86-64), and macOS 26.5.1
+(Apple M5, arm64). Each run included 174 checks and 27 negative controls.
+These results cover that source revision with an offline dependency mirror
+and external assets. They do not certify later revisions or prebuilt binaries.
 The old Linux executable failed on Pop!_OS (glibc) and NixOS (loader).
 Build locally from source. Check the receipt for your exact revision. See
 

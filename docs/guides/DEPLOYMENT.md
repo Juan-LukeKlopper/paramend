@@ -233,7 +233,7 @@ size, minus container overhead; it is not smaller than the original compact arch
 
 | Dimension | Verified | Notes |
 |---|---|---|
-| Platform | Linux x86-64 | Windows and macOS are compile-only; ARM64 unverified |
+| Platform | x86-64 Linux and Apple Silicon macOS | Native CPU workflows at `151f9eb` |
 | Runtime | ONNX Runtime, CPU | Batch 1 |
 | Precision | FP32 | ONNX export/runtime only; F16, BF16 and every integer export precision are refused |
 | Canvas | 64, 128, 256, 512 | 128 is the verified detection canvas |

@@ -1,13 +1,7 @@
-# Paramend v0.1.0 — release candidate notes
+# Paramend v0.1.0 — source alpha
 
-**Status: local release candidate. Not published.**
-
-No repository creation, push, tag, registry upload, release or documentation
-publication has been performed. Publication remains a separate owner decision.
-This document describes the contents and known limits of the v0.1.0 candidate
-prepared from the reviewed Paramend source tree.
-
-## What this candidate is
+Build from source using Rust 1.97.1. See the [quickstart](../guides/QUICKSTART.md)
+and the [roadmap](../../ROADMAP.md). Obtain weights and datasets separately.
 
 Paramend is a Rust-first developer and research toolkit for working with compact
 multi-capability neural networks. The first deeply supported architecture is
@@ -15,7 +9,7 @@ multi-capability neural networks. The first deeply supported architecture is
 and original models remain the upstream author's work and are never redistributed
 here.
 
-The v0.1.0 candidate is a curated public source tree with:
+The v0.1.0 source alpha is a curated public source tree with:
 
 - the Rust library crate `paramend` and its `paramend` CLI;
 - the separate `onnx-export` workspace and Python verification/evaluation helpers;
@@ -26,7 +20,7 @@ The v0.1.0 candidate is a curated public source tree with:
 - deterministic source archive packaging, release-content checks and release-rule
   regression tests.
 
-The verified runtime scope is **CPU FP32 on Linux x86-64**. Several optional or
+The verified runtime scope is **CPU FP32 on x86-64 Linux and Apple Silicon macOS**. Several optional or
 bounded paths are labelled Experimental or Not tested in [TESTED_ON.md](TESTED_ON.md);
 read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and the full
 [known limitations](../reference/LIMITATIONS.md) before relying on any result.
@@ -69,10 +63,11 @@ GNU tar format and a pinned gzip header. Two builds at one source state are
 byte-identical; the archive hash and member manifest are kept outside the archive
 bytes they describe.
 
+Neither the crate nor the binary bundle ships with this alpha.
 The Rust package is produced with `cargo package --locked --offline -p paramend`
 and is checked as an actual `.crate` through an isolated downstream consumer that
 resolves the packaged artifact rather than a development path dependency. The
-prebuilt Linux x86-64 tool bundle contains the `paramend` CLI, the separate
+historical Linux x86-64 test bundle contained the `paramend` CLI, the separate
 `onnx-export` binary, owned helper scripts, contracts, guides, notices and a
 checksum/provenance record. Binary byte-reproducibility is **unmeasured** and is
 not claimed; build provenance and member checksums are recorded instead.
@@ -110,7 +105,7 @@ are described in the [developer journey](../guides/DEVELOPER_JOURNEY.md) and
 |---|---|
 | Rust | 1.97.1 (pinned by `rust-toolchain.toml`) |
 | Edition | 2024 |
-| Verified execution platform | Linux x86-64, CPU FP32, batch size 1 |
+| Verified execution platform | x86-64 Linux and Apple Silicon macOS, CPU FP32, batch size 1 |
 | Burn | 0.20.1 (exact pin) |
 | Default features | `cpu`, `study` |
 | No-default-features | Complete CPU model layer without SQLite or a C toolchain |
@@ -138,8 +133,11 @@ licences. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 The initial distribution covers source only. Obtain models and datasets separately.
 
-Native source workflows passed on Pop!_OS 22.04, NixOS 23.11 and
-macOS 26.5.1 (Apple M5) at `9bb9742` with pinned compression environments.
+At `151f9eb`, native source builds passed 12 CPU workflows per host on Fedora
+Linux 44, Pop!_OS 22.04 LTS and NixOS 23.11 (x86-64), and macOS 26.5.1
+(Apple M5, arm64). Each run included 174 checks and 27 negative controls.
+These results cover that source revision with an offline dependency mirror
+and external assets. They do not certify later revisions or prebuilt binaries.
 The old Linux executable failed on Pop!_OS (glibc) and NixOS (loader).
 Build locally from source. Check the receipt for your exact revision.
 

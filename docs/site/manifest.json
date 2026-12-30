@@ -52,7 +52,7 @@
       "Not tested",
       "Known issue"
     ],
-    "verified_platform_scope": "Historical native source checks passed on Pop!_OS, NixOS and Apple M5 at 9bb9742. See revision-specific receipts."
+    "verified_platform_scope": "Native CPU workflows passed on Fedora 44, Pop!_OS 22.04, NixOS 23.11 and macOS 26.5.1 on Apple M5 at 151f9eb."
   },
   "assets": {
     "styles": [
@@ -351,13 +351,13 @@
     },
     {
       "path": "agents/consumer.html",
-      "bytes": 17791,
-      "sha256": "07a0d8974e1442ae49441dd8f47a079faa71bf406766ce9ae9bbf8520d771848"
+      "bytes": 17760,
+      "sha256": "5f7010d322aad61156ed99b75a90d3435ce7ca29932f5634860230195c12d9fc"
     },
     {
       "path": "agents/contributor.html",
-      "bytes": 23911,
-      "sha256": "f243acf7c67777722c614289b42979f8456a56e7dccbb4a07d615360f2aac1ad"
+      "bytes": 23927,
+      "sha256": "e2e107f88ba6f3958bd28eb70eca556d00d5461ca933b4269e894b69a871f8bf"
     },
     {
       "path": "assets/mark.svg",
@@ -386,23 +386,23 @@
     },
     {
       "path": "deployment.html",
-      "bytes": 29136,
-      "sha256": "12e943180afc69eab00401d82a58a144ef94ff656ae98dca6206605af2af706c"
+      "bytes": 29139,
+      "sha256": "8ef08b6de868229a921c7a3a1437db719357dace8288b6d478a8a3d80e911c74"
     },
     {
       "path": "developer-journey.html",
-      "bytes": 36420,
-      "sha256": "eb315568fbf98f19178bdcd6280c03b506bf57bf4f0b00d655db79a44d53106b"
+      "bytes": 36500,
+      "sha256": "0753e6aa40e8e23d92617f15e6ae6803aad900c05cb672b6493d3b280cbdf42c"
     },
     {
       "path": "index.html",
-      "bytes": 21347,
-      "sha256": "945374089d83a7811800e8ea35afc4cce0302bc7440492d7714d732055395674"
+      "bytes": 21381,
+      "sha256": "b47bdf599d4cc96c640622f34a48d63035ea027c6fa73d96a7984cbc668bf3e4"
     },
     {
       "path": "limitations.html",
-      "bytes": 28181,
-      "sha256": "5d2e074de9dd37c9b697d008bc5c29c0719d9f9eff278e6b9d5854d942867010"
+      "bytes": 28122,
+      "sha256": "c353ecaac977cd1805d848ce2b3250b48a9799a969eac1bc00c7a9209174caf4"
     },
     {
       "path": "ocr.html",
@@ -416,8 +416,8 @@
     },
     {
       "path": "quickstart.html",
-      "bytes": 23194,
-      "sha256": "eea4ede0b8fa0bf536255db373a30eb04b3bb100ef0ef181e52eb7384dca20ac"
+      "bytes": 23185,
+      "sha256": "015d3d27058091ebda28f45f721cf972e8d13765e35e109a5999cc4646de22af"
     },
     {
       "path": "reference/api.html",
@@ -431,8 +431,8 @@
     },
     {
       "path": "reference/dependencies.html",
-      "bytes": 15718,
-      "sha256": "45d9e279bda8a7c4bb76491e156b10a00bc917e73f8cc8f31e94c6058bafc758"
+      "bytes": 15687,
+      "sha256": "20d719db8b52473414c47743bc460df802a38888cba56f57bf61db32aa4cc231"
     },
     {
       "path": "reference/faq.html",
@@ -451,8 +451,8 @@
     },
     {
       "path": "reference/status.html",
-      "bytes": 30503,
-      "sha256": "73c8cbb061ac8cfe0795df6eef8b31fc6156a2c803d83f709851367d4921403d"
+      "bytes": 30376,
+      "sha256": "0279dbee3b28c9d1c5461e2f589c523aa70b99428758d4515ec4dba7714486ac"
     },
     {
       "path": "specialists.html",

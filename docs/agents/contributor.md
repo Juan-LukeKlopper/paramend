@@ -241,7 +241,7 @@ See `.github/workflows/v0.1-gates.yml`.
 - **Tests and assets:** use explicit paths; no surprise network access; a missing
   asset must fail or skip honestly, never silently succeed. Strict mode must catch
   missing assets and missing/undiscovered checks.
-- **Platform scope:** Linux x86-64 CPU is the executed runtime. Windows, macOS,
+- **Platform scope:** CPU workflows ran on x86-64 Linux and Apple Silicon macOS. Windows, Linux
   ARM64 and cross-compiles are compile/type checks only unless separately executed.
   GPU backends are compile-only in claims; the full-encoder GPU backward gate is not
   trusted. Full-encoder fine-tuning, batch size > 1 and whole-model ONNX export are
